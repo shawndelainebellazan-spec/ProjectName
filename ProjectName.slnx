@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="src/ProjectName.AppHost/ProjectName.AppHost.csproj" />
+  <Project Path="src/ProjectName.CheckerService/ProjectName.CheckerService.csproj" />
+  <Project Path="src/ProjectName.MakerService/ProjectName.MakerService.csproj" />
+  <Project Path="src/ProjectName.OrchestratorApi/ProjectName.OrchestratorApi.csproj" />
+  <Project Path="src/ProjectName.PlannerService/ProjectName.PlannerService.csproj" />
+  <Project Path="src/ProjectName.ReflectorService/ProjectName.ReflectorService.csproj" />
+  <Project Path="src/ProjectName.ServiceDefaults/ProjectName.ServiceDefaults.csproj" />
+</Solution>

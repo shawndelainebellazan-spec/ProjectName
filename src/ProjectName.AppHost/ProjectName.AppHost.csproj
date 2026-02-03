@@ -1,0 +1,24 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.0.1">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<UserSecretsId>f81d1bfa-08e7-400a-a3bc-729ef2a0e061</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Aspire.Hosting.PostgreSQL" />
+		<PackageReference Include="CommunityToolkit.Aspire.Hosting.Ollama" />
+		<PackageReference Include="Aspire.Hosting.AppHost" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\ProjectName.CheckerService\ProjectName.CheckerService.csproj" />
+	  <ProjectReference Include="..\ProjectName.MakerService\ProjectName.MakerService.csproj" />
+	  <ProjectReference Include="..\ProjectName.OrchestratorApi\ProjectName.OrchestratorApi.csproj" />
+	  <ProjectReference Include="..\ProjectName.PlannerService\ProjectName.PlannerService.csproj" />
+	  <ProjectReference Include="..\ProjectName.ReflectorService\ProjectName.ReflectorService.csproj" />
+	</ItemGroup>
+
+	
+
+</Project>
