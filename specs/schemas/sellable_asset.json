@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PMCR-O Sellable Product Asset (Tier 2)",
+  "description": "The commercial data packet containing crystallized intelligence.",
+  "type": "object",
+  "required": [ "meta", "governance_profile", "cognitive_gist", "learned_patterns" ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "cycle_id": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "version": { "type": "string", "default": "1.0" }
+      }
+    },
+    "governance_profile": {
+      "type": "object",
+      "description": "Active constraints enforced during creation."
+    },
+    "cognitive_gist": {
+      "type": "object",
+      "description": "Compressed narrative summary."
+    },
+    "learned_patterns": {
+      "type": "array",
+      "description": "High-Value IP patterns extracted by Reflector."
+    }
+  }
+}

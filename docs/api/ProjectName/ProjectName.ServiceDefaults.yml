@@ -1,0 +1,37 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.ServiceDefaults
+  commentId: N:ProjectName.ServiceDefaults
+  id: ProjectName.ServiceDefaults
+  children:
+  - ProjectName.ServiceDefaults.AgentExtensions
+  - ProjectName.ServiceDefaults.Extensions
+  - ProjectName.ServiceDefaults.OpenApiExtensions
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.ServiceDefaults
+  nameWithType: ProjectName.ServiceDefaults
+  fullName: ProjectName.ServiceDefaults
+  type: Namespace
+  assemblies:
+  - ProjectName.ServiceDefaults
+references:
+- uid: ProjectName.ServiceDefaults.AgentExtensions
+  commentId: T:ProjectName.ServiceDefaults.AgentExtensions
+  href: ProjectName.ServiceDefaults.AgentExtensions.html
+  name: AgentExtensions
+  nameWithType: AgentExtensions
+  fullName: ProjectName.ServiceDefaults.AgentExtensions
+- uid: ProjectName.ServiceDefaults.Extensions
+  commentId: T:ProjectName.ServiceDefaults.Extensions
+  href: ProjectName.ServiceDefaults.Extensions.html
+  name: Extensions
+  nameWithType: Extensions
+  fullName: ProjectName.ServiceDefaults.Extensions
+- uid: ProjectName.ServiceDefaults.OpenApiExtensions
+  commentId: T:ProjectName.ServiceDefaults.OpenApiExtensions
+  href: ProjectName.ServiceDefaults.OpenApiExtensions.html
+  name: OpenApiExtensions
+  nameWithType: OpenApiExtensions
+  fullName: ProjectName.ServiceDefaults.OpenApiExtensions

@@ -1,0 +1,61 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.Domain.ValueObjects
+  commentId: N:ProjectName.Domain.ValueObjects
+  id: ProjectName.Domain.ValueObjects
+  children:
+  - ProjectName.Domain.ValueObjects.Persona
+  - ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.Domain.ValueObjects
+  nameWithType: ProjectName.Domain.ValueObjects
+  fullName: ProjectName.Domain.ValueObjects
+  type: Namespace
+  assemblies:
+  - ProjectName.Domain
+references:
+- uid: ProjectName.Domain.ValueObjects.Persona
+  commentId: T:ProjectName.Domain.ValueObjects.Persona
+  parent: ProjectName.Domain.ValueObjects
+  href: ProjectName.Domain.ValueObjects.Persona.html
+  name: Persona
+  nameWithType: Persona
+  fullName: ProjectName.Domain.ValueObjects.Persona
+- uid: ProjectName.Domain.ValueObjects.Prompt
+  commentId: T:ProjectName.Domain.ValueObjects.Prompt
+  href: ProjectName.Domain.ValueObjects.Prompt.html
+  name: Prompt
+  nameWithType: Prompt
+  fullName: ProjectName.Domain.ValueObjects.Prompt
+- uid: ProjectName.Domain.ValueObjects
+  commentId: N:ProjectName.Domain.ValueObjects
+  href: ProjectName.html
+  name: ProjectName.Domain.ValueObjects
+  nameWithType: ProjectName.Domain.ValueObjects
+  fullName: ProjectName.Domain.ValueObjects
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Domain
+    name: Domain
+    href: ProjectName.Domain.html
+  - name: .
+  - uid: ProjectName.Domain.ValueObjects
+    name: ValueObjects
+    href: ProjectName.Domain.ValueObjects.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Domain
+    name: Domain
+    href: ProjectName.Domain.html
+  - name: .
+  - uid: ProjectName.Domain.ValueObjects
+    name: ValueObjects
+    href: ProjectName.Domain.ValueObjects.html

@@ -1,0 +1,69 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.OrchestratorApi.Controllers
+  commentId: N:ProjectName.OrchestratorApi.Controllers
+  id: ProjectName.OrchestratorApi.Controllers
+  children:
+  - ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  - ProjectName.OrchestratorApi.Controllers.PlanResultDto
+  - ProjectName.OrchestratorApi.Controllers.PlannerController
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.OrchestratorApi.Controllers
+  nameWithType: ProjectName.OrchestratorApi.Controllers
+  fullName: ProjectName.OrchestratorApi.Controllers
+  type: Namespace
+  assemblies:
+  - ProjectName.OrchestratorApi
+references:
+- uid: ProjectName.OrchestratorApi.Controllers.PlannerController
+  commentId: T:ProjectName.OrchestratorApi.Controllers.PlannerController
+  href: ProjectName.OrchestratorApi.Controllers.PlannerController.html
+  name: PlannerController
+  nameWithType: PlannerController
+  fullName: ProjectName.OrchestratorApi.Controllers.PlannerController
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  commentId: T:ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  parent: ProjectName.OrchestratorApi.Controllers
+  href: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.html
+  name: PlanRequestDto
+  nameWithType: PlanRequestDto
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+- uid: ProjectName.OrchestratorApi.Controllers.PlanResultDto
+  commentId: T:ProjectName.OrchestratorApi.Controllers.PlanResultDto
+  parent: ProjectName.OrchestratorApi.Controllers
+  href: ProjectName.OrchestratorApi.Controllers.PlanResultDto.html
+  name: PlanResultDto
+  nameWithType: PlanResultDto
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanResultDto
+- uid: ProjectName.OrchestratorApi.Controllers
+  commentId: N:ProjectName.OrchestratorApi.Controllers
+  href: ProjectName.html
+  name: ProjectName.OrchestratorApi.Controllers
+  nameWithType: ProjectName.OrchestratorApi.Controllers
+  fullName: ProjectName.OrchestratorApi.Controllers
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi
+    name: OrchestratorApi
+    href: ProjectName.OrchestratorApi.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi.Controllers
+    name: Controllers
+    href: ProjectName.OrchestratorApi.Controllers.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi
+    name: OrchestratorApi
+    href: ProjectName.OrchestratorApi.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi.Controllers
+    name: Controllers
+    href: ProjectName.OrchestratorApi.Controllers.html

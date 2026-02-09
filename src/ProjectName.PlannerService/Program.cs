@@ -1,13 +1,23 @@
+using ProjectName.PlannerService.Services;
+using ProjectName.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.AddServiceDefaults();
+
+// Centralized Agent Injection
+builder.AddSovereignAgent(
+    agentName: "StrategicPlanner",
+    personaInstructions: "I AM the Strategic Planner. I see patterns where others see chaos. " +
+                         "I decompose goals into atomic, verifiable sub-tasks."
+);
+
 builder.Services.AddGrpc();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-//app.MapGrpcService<GreeterService>();
-app.MapGet("/", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");
+app.UseSovereignAgentDefaults();
+
+app.MapGrpcService<PlannerGrpcService>();
 
 app.Run();

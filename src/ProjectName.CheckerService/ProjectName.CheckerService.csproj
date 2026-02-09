@@ -7,12 +7,15 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Grpc.AspNetCore" />
-		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
+		<Protobuf Include="..\ProjectName.Contracts\Protos\checker.proto" Link="Protos\checker.proto" GrpcServices="Server" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Protos\" />
+		<PackageReference Include="Grpc.AspNetCore" />
+		<PackageReference Include="OllamaSharp" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
+	</ItemGroup>
 </Project>

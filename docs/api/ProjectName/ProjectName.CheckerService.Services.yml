@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.CheckerService.Services
+  commentId: N:ProjectName.CheckerService.Services
+  id: ProjectName.CheckerService.Services
+  children:
+  - ProjectName.CheckerService.Services.CheckerGrpcService
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.CheckerService.Services
+  nameWithType: ProjectName.CheckerService.Services
+  fullName: ProjectName.CheckerService.Services
+  type: Namespace
+  assemblies:
+  - ProjectName.CheckerService
+references:
+- uid: ProjectName.CheckerService.Services.CheckerGrpcService
+  commentId: T:ProjectName.CheckerService.Services.CheckerGrpcService
+  href: ProjectName.CheckerService.Services.CheckerGrpcService.html
+  name: CheckerGrpcService
+  nameWithType: CheckerGrpcService
+  fullName: ProjectName.CheckerService.Services.CheckerGrpcService

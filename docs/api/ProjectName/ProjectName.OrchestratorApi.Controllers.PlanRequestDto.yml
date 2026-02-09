@@ -1,0 +1,535 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  commentId: T:ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  id: PlanRequestDto
+  parent: ProjectName.OrchestratorApi.Controllers
+  children:
+  - ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints
+  - ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal
+  - ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures
+  langs:
+  - csharp
+  - vb
+  name: PlanRequestDto
+  nameWithType: PlanRequestDto
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  type: Class
+  source:
+    remote:
+      path: src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: PlanRequestDto
+    path: ../src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+    startLine: 105
+  assemblies:
+  - ProjectName.OrchestratorApi
+  namespace: ProjectName.OrchestratorApi.Controllers
+  summary: Data Transfer Object for initiating a planning request.
+  example: []
+  syntax:
+    content: public class PlanRequestDto
+    content.vb: Public Class PlanRequestDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal
+  commentId: P:ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal
+  id: Goal
+  parent: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  langs:
+  - csharp
+  - vb
+  name: Goal
+  nameWithType: PlanRequestDto.Goal
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Goal
+    path: ../src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+    startLine: 111
+  assemblies:
+  - ProjectName.OrchestratorApi
+  namespace: ProjectName.OrchestratorApi.Controllers
+  summary: The high-level objective the user wants to achieve.
+  example:
+  - Build a secure authentication service using .NET 10.
+  syntax:
+    content: public string Goal { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Goal As String
+  overload: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal*
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints
+  commentId: P:ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints
+  id: Constraints
+  parent: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  langs:
+  - csharp
+  - vb
+  name: Constraints
+  nameWithType: PlanRequestDto.Constraints
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Constraints
+    path: ../src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+    startLine: 117
+  assemblies:
+  - ProjectName.OrchestratorApi
+  namespace: ProjectName.OrchestratorApi.Controllers
+  summary: Optional hard constraints (rules) the Planner must follow.
+  example:
+  - '["Use PostgreSQL", "Strict Clean Architecture"]'
+  syntax:
+    content: public List<string>? Constraints { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public Property Constraints As List(Of String)
+  overload: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints*
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures
+  commentId: P:ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures
+  id: PreviousFailures
+  parent: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+  langs:
+  - csharp
+  - vb
+  name: PreviousFailures
+  nameWithType: PlanRequestDto.PreviousFailures
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: PreviousFailures
+    path: ../src/ProjectName.OrchestratorApi/Controllers/PlannerController.cs
+    startLine: 122
+  assemblies:
+  - ProjectName.OrchestratorApi
+  namespace: ProjectName.OrchestratorApi.Controllers
+  summary: Feedback from previous iterations to help the Planner self-correct.
+  example: []
+  syntax:
+    content: public List<string>? PreviousFailures { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public Property PreviousFailures As List(Of String)
+  overload: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures*
+references:
+- uid: ProjectName.OrchestratorApi.Controllers
+  commentId: N:ProjectName.OrchestratorApi.Controllers
+  href: ProjectName.html
+  name: ProjectName.OrchestratorApi.Controllers
+  nameWithType: ProjectName.OrchestratorApi.Controllers
+  fullName: ProjectName.OrchestratorApi.Controllers
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi
+    name: OrchestratorApi
+    href: ProjectName.OrchestratorApi.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi.Controllers
+    name: Controllers
+    href: ProjectName.OrchestratorApi.Controllers.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi
+    name: OrchestratorApi
+    href: ProjectName.OrchestratorApi.html
+  - name: .
+  - uid: ProjectName.OrchestratorApi.Controllers
+    name: Controllers
+    href: ProjectName.OrchestratorApi.Controllers.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal*
+  commentId: Overload:ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal
+  href: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.html#ProjectName_OrchestratorApi_Controllers_PlanRequestDto_Goal
+  name: Goal
+  nameWithType: PlanRequestDto.Goal
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Goal
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints*
+  commentId: Overload:ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints
+  href: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.html#ProjectName_OrchestratorApi_Controllers_PlanRequestDto_Constraints
+  name: Constraints
+  nameWithType: PlanRequestDto.Constraints
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.Constraints
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures*
+  commentId: Overload:ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures
+  href: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.html#ProjectName_OrchestratorApi_Controllers_PlanRequestDto_PreviousFailures
+  name: PreviousFailures
+  nameWithType: PlanRequestDto.PreviousFailures
+  fullName: ProjectName.OrchestratorApi.Controllers.PlanRequestDto.PreviousFailures

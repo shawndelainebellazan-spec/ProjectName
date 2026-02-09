@@ -1,0 +1,785 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.Domain.ValueObjects.Prompt
+  commentId: T:ProjectName.Domain.ValueObjects.Prompt
+  id: Prompt
+  parent: ProjectName.Domain.ValueObjects
+  children:
+  - ProjectName.Domain.ValueObjects.Prompt.#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},ProjectName.Domain.ValueObjects.Persona)
+  - ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions
+  - ProjectName.Domain.ValueObjects.Prompt.Goal
+  - ProjectName.Domain.ValueObjects.Prompt.Persona
+  - ProjectName.Domain.ValueObjects.Prompt.Rules
+  - ProjectName.Domain.ValueObjects.Prompt.SubGoals
+  - ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria
+  langs:
+  - csharp
+  - vb
+  name: Prompt
+  nameWithType: Prompt
+  fullName: ProjectName.Domain.ValueObjects.Prompt
+  type: Class
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Prompt
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 17
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: >-
+    Encapsulates a complete task request, including the high-level goal, decomposition, 
+
+    constraints, and the governing Agent persona.
+  remarks: This Value Object serves as the central input/output model for inter-agent communication.
+  example: []
+  syntax:
+    content: 'public record Prompt : IEquatable<Prompt>'
+    content.vb: Public Class Prompt Implements IEquatable(Of Prompt)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{ProjectName.Domain.ValueObjects.Prompt}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: ProjectName.Domain.ValueObjects.Prompt.#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},ProjectName.Domain.ValueObjects.Persona)
+  commentId: M:ProjectName.Domain.ValueObjects.Prompt.#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},ProjectName.Domain.ValueObjects.Persona)
+  id: '#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},ProjectName.Domain.ValueObjects.Persona)'
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: Prompt(string, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, Persona)
+  nameWithType: Prompt.Prompt(string, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, Persona)
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Prompt(string, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, ProjectName.Domain.ValueObjects.Persona)
+  type: Constructor
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: .ctor
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 17
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: >-
+    Encapsulates a complete task request, including the high-level goal, decomposition, 
+
+    constraints, and the governing Agent persona.
+  remarks: This Value Object serves as the central input/output model for inter-agent communication.
+  example: []
+  syntax:
+    content: public Prompt(string Goal, IReadOnlyList<string> SubGoals, IReadOnlyList<string> SuccessCriteria, IReadOnlyList<string> Rules, IReadOnlyList<string> ForbiddenActions, Persona Persona)
+    parameters:
+    - id: Goal
+      type: System.String
+      description: The single, high-level objective for the current cycle step.
+    - id: SubGoals
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Specific, actionable steps derived from the main goal.
+    - id: SuccessCriteria
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Measurable criteria used for validation and reflection.
+    - id: Rules
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Non-negotiable system rules or constraints governing execution (e.g., Generic Repository).
+    - id: ForbiddenActions
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Explicit list of operations the Agent must not perform.
+    - id: Persona
+      type: ProjectName.Domain.ValueObjects.Persona
+      description: The governing identity context for the execution of this prompt.
+    content.vb: Public Sub New(Goal As String, SubGoals As IReadOnlyList(Of String), SuccessCriteria As IReadOnlyList(Of String), Rules As IReadOnlyList(Of String), ForbiddenActions As IReadOnlyList(Of String), Persona As Persona)
+  overload: ProjectName.Domain.ValueObjects.Prompt.#ctor*
+  nameWithType.vb: Prompt.New(String, IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), Persona)
+  fullName.vb: ProjectName.Domain.ValueObjects.Prompt.New(String, System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), ProjectName.Domain.ValueObjects.Persona)
+  name.vb: New(String, IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), Persona)
+- uid: ProjectName.Domain.ValueObjects.Prompt.Goal
+  commentId: P:ProjectName.Domain.ValueObjects.Prompt.Goal
+  id: Goal
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: Goal
+  nameWithType: Prompt.Goal
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Goal
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Goal
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 18
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The single, high-level objective for the current cycle step.
+  example: []
+  syntax:
+    content: public string Goal { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Goal As String
+  overload: ProjectName.Domain.ValueObjects.Prompt.Goal*
+- uid: ProjectName.Domain.ValueObjects.Prompt.SubGoals
+  commentId: P:ProjectName.Domain.ValueObjects.Prompt.SubGoals
+  id: SubGoals
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: SubGoals
+  nameWithType: Prompt.SubGoals
+  fullName: ProjectName.Domain.ValueObjects.Prompt.SubGoals
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: SubGoals
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 19
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: Specific, actionable steps derived from the main goal.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> SubGoals { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property SubGoals As IReadOnlyList(Of String)
+  overload: ProjectName.Domain.ValueObjects.Prompt.SubGoals*
+- uid: ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria
+  commentId: P:ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria
+  id: SuccessCriteria
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: SuccessCriteria
+  nameWithType: Prompt.SuccessCriteria
+  fullName: ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: SuccessCriteria
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 20
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: Measurable criteria used for validation and reflection.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> SuccessCriteria { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property SuccessCriteria As IReadOnlyList(Of String)
+  overload: ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria*
+- uid: ProjectName.Domain.ValueObjects.Prompt.Rules
+  commentId: P:ProjectName.Domain.ValueObjects.Prompt.Rules
+  id: Rules
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: Rules
+  nameWithType: Prompt.Rules
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Rules
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Rules
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 21
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: Non-negotiable system rules or constraints governing execution (e.g., Generic Repository).
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> Rules { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property Rules As IReadOnlyList(Of String)
+  overload: ProjectName.Domain.ValueObjects.Prompt.Rules*
+- uid: ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions
+  commentId: P:ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions
+  id: ForbiddenActions
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: ForbiddenActions
+  nameWithType: Prompt.ForbiddenActions
+  fullName: ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: ForbiddenActions
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 22
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: Explicit list of operations the Agent must not perform.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> ForbiddenActions { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property ForbiddenActions As IReadOnlyList(Of String)
+  overload: ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions*
+- uid: ProjectName.Domain.ValueObjects.Prompt.Persona
+  commentId: P:ProjectName.Domain.ValueObjects.Prompt.Persona
+  id: Persona
+  parent: ProjectName.Domain.ValueObjects.Prompt
+  langs:
+  - csharp
+  - vb
+  name: Persona
+  nameWithType: Prompt.Persona
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Persona
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Prompt.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Persona
+    path: ../src/ProjectName.Domain/ValueObjects/Prompt.cs
+    startLine: 23
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The governing identity context for the execution of this prompt.
+  example: []
+  syntax:
+    content: public Persona Persona { get; init; }
+    parameters: []
+    return:
+      type: ProjectName.Domain.ValueObjects.Persona
+    content.vb: Public Property Persona As Persona
+  overload: ProjectName.Domain.ValueObjects.Prompt.Persona*
+references:
+- uid: ProjectName.Domain.ValueObjects
+  commentId: N:ProjectName.Domain.ValueObjects
+  href: ProjectName.html
+  name: ProjectName.Domain.ValueObjects
+  nameWithType: ProjectName.Domain.ValueObjects
+  fullName: ProjectName.Domain.ValueObjects
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Domain
+    name: Domain
+    href: ProjectName.Domain.html
+  - name: .
+  - uid: ProjectName.Domain.ValueObjects
+    name: ValueObjects
+    href: ProjectName.Domain.ValueObjects.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Domain
+    name: Domain
+    href: ProjectName.Domain.html
+  - name: .
+  - uid: ProjectName.Domain.ValueObjects
+    name: ValueObjects
+    href: ProjectName.Domain.ValueObjects.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{ProjectName.Domain.ValueObjects.Prompt}
+  commentId: T:System.IEquatable{ProjectName.Domain.ValueObjects.Prompt}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<Prompt>
+  nameWithType: IEquatable<Prompt>
+  fullName: System.IEquatable<ProjectName.Domain.ValueObjects.Prompt>
+  nameWithType.vb: IEquatable(Of Prompt)
+  fullName.vb: System.IEquatable(Of ProjectName.Domain.ValueObjects.Prompt)
+  name.vb: IEquatable(Of Prompt)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: ProjectName.Domain.ValueObjects.Prompt
+    name: Prompt
+    href: ProjectName.Domain.ValueObjects.Prompt.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: ProjectName.Domain.ValueObjects.Prompt
+    name: Prompt
+    href: ProjectName.Domain.ValueObjects.Prompt.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: ProjectName.Domain.ValueObjects.Prompt.#ctor*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.#ctor
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt__ctor_System_String_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__ProjectName_Domain_ValueObjects_Persona_
+  name: Prompt
+  nameWithType: Prompt.Prompt
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Prompt
+  nameWithType.vb: Prompt.New
+  fullName.vb: ProjectName.Domain.ValueObjects.Prompt.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: ProjectName.Domain.ValueObjects.Persona
+  commentId: T:ProjectName.Domain.ValueObjects.Persona
+  parent: ProjectName.Domain.ValueObjects
+  href: ProjectName.Domain.ValueObjects.Persona.html
+  name: Persona
+  nameWithType: Persona
+  fullName: ProjectName.Domain.ValueObjects.Persona
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: ProjectName.Domain.ValueObjects.Prompt.Goal*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.Goal
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt_Goal
+  name: Goal
+  nameWithType: Prompt.Goal
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Goal
+- uid: ProjectName.Domain.ValueObjects.Prompt.SubGoals*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.SubGoals
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt_SubGoals
+  name: SubGoals
+  nameWithType: Prompt.SubGoals
+  fullName: ProjectName.Domain.ValueObjects.Prompt.SubGoals
+- uid: ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt_SuccessCriteria
+  name: SuccessCriteria
+  nameWithType: Prompt.SuccessCriteria
+  fullName: ProjectName.Domain.ValueObjects.Prompt.SuccessCriteria
+- uid: ProjectName.Domain.ValueObjects.Prompt.Rules*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.Rules
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt_Rules
+  name: Rules
+  nameWithType: Prompt.Rules
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Rules
+- uid: ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt_ForbiddenActions
+  name: ForbiddenActions
+  nameWithType: Prompt.ForbiddenActions
+  fullName: ProjectName.Domain.ValueObjects.Prompt.ForbiddenActions
+- uid: ProjectName.Domain.ValueObjects.Prompt.Persona*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Prompt.Persona
+  href: ProjectName.Domain.ValueObjects.Prompt.html#ProjectName_Domain_ValueObjects_Prompt_Persona
+  name: Persona
+  nameWithType: Prompt.Persona
+  fullName: ProjectName.Domain.ValueObjects.Prompt.Persona

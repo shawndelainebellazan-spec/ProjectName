@@ -1,0 +1,15 @@
+syntax = "proto3";
+option csharp_namespace = "ProjectName.Contracts";
+package make;
+
+service MakerAgent {
+  rpc ExecuteTask (MakerRequest) returns (MakerResponse);
+}
+
+message MakerRequest {
+  string plan_json = 1;
+}
+
+message MakerResponse {
+  string artifact_data = 1;
+}

@@ -1,0 +1,488 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.ServiceDefaults.OpenApiExtensions
+  commentId: T:ProjectName.ServiceDefaults.OpenApiExtensions
+  id: OpenApiExtensions
+  parent: ProjectName.ServiceDefaults
+  children:
+  - ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.String)
+  - ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation(Microsoft.AspNetCore.Builder.WebApplication)
+  langs:
+  - csharp
+  - vb
+  name: OpenApiExtensions
+  nameWithType: OpenApiExtensions
+  fullName: ProjectName.ServiceDefaults.OpenApiExtensions
+  type: Class
+  source:
+    remote:
+      path: src/ProjectName.ServiceDefaults/OpenApiExtensions.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: OpenApiExtensions
+    path: ../src/ProjectName.ServiceDefaults/OpenApiExtensions.cs
+    startLine: 8
+  assemblies:
+  - ProjectName.ServiceDefaults
+  namespace: ProjectName.ServiceDefaults
+  syntax:
+    content: public static class OpenApiExtensions
+    content.vb: Public Module OpenApiExtensions
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.String)
+  commentId: M:ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.String)
+  id: AddOpenApiDocumentation(Microsoft.Extensions.Hosting.IHostApplicationBuilder,System.String,System.String)
+  isExtensionMethod: true
+  parent: ProjectName.ServiceDefaults.OpenApiExtensions
+  langs:
+  - csharp
+  - vb
+  name: AddOpenApiDocumentation(IHostApplicationBuilder, string, string)
+  nameWithType: OpenApiExtensions.AddOpenApiDocumentation(IHostApplicationBuilder, string, string)
+  fullName: ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation(Microsoft.Extensions.Hosting.IHostApplicationBuilder, string, string)
+  type: Method
+  source:
+    remote:
+      path: src/ProjectName.ServiceDefaults/OpenApiExtensions.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: AddOpenApiDocumentation
+    path: ../src/ProjectName.ServiceDefaults/OpenApiExtensions.cs
+    startLine: 13
+  assemblies:
+  - ProjectName.ServiceDefaults
+  namespace: ProjectName.ServiceDefaults
+  summary: Registers Swagger/OpenAPI generation with support for XML comments and Annotations.
+  example: []
+  syntax:
+    content: public static IHostApplicationBuilder AddOpenApiDocumentation(this IHostApplicationBuilder builder, string apiTitle, string apiDescription)
+    parameters:
+    - id: builder
+      type: Microsoft.Extensions.Hosting.IHostApplicationBuilder
+    - id: apiTitle
+      type: System.String
+    - id: apiDescription
+      type: System.String
+    return:
+      type: Microsoft.Extensions.Hosting.IHostApplicationBuilder
+    content.vb: Public Shared Function AddOpenApiDocumentation(builder As IHostApplicationBuilder, apiTitle As String, apiDescription As String) As IHostApplicationBuilder
+  overload: ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation*
+  nameWithType.vb: OpenApiExtensions.AddOpenApiDocumentation(IHostApplicationBuilder, String, String)
+  fullName.vb: ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation(Microsoft.Extensions.Hosting.IHostApplicationBuilder, String, String)
+  name.vb: AddOpenApiDocumentation(IHostApplicationBuilder, String, String)
+- uid: ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation(Microsoft.AspNetCore.Builder.WebApplication)
+  commentId: M:ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation(Microsoft.AspNetCore.Builder.WebApplication)
+  id: UseOpenApiDocumentation(Microsoft.AspNetCore.Builder.WebApplication)
+  isExtensionMethod: true
+  parent: ProjectName.ServiceDefaults.OpenApiExtensions
+  langs:
+  - csharp
+  - vb
+  name: UseOpenApiDocumentation(WebApplication)
+  nameWithType: OpenApiExtensions.UseOpenApiDocumentation(WebApplication)
+  fullName: ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation(Microsoft.AspNetCore.Builder.WebApplication)
+  type: Method
+  source:
+    remote:
+      path: src/ProjectName.ServiceDefaults/OpenApiExtensions.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: UseOpenApiDocumentation
+    path: ../src/ProjectName.ServiceDefaults/OpenApiExtensions.cs
+    startLine: 51
+  assemblies:
+  - ProjectName.ServiceDefaults
+  namespace: ProjectName.ServiceDefaults
+  summary: Enables the Swagger UI middleware.
+  example: []
+  syntax:
+    content: public static WebApplication UseOpenApiDocumentation(this WebApplication app)
+    parameters:
+    - id: app
+      type: Microsoft.AspNetCore.Builder.WebApplication
+    return:
+      type: Microsoft.AspNetCore.Builder.WebApplication
+    content.vb: Public Shared Function UseOpenApiDocumentation(app As WebApplication) As WebApplication
+  overload: ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation*
+references:
+- uid: ProjectName.ServiceDefaults
+  commentId: N:ProjectName.ServiceDefaults
+  href: ProjectName.html
+  name: ProjectName.ServiceDefaults
+  nameWithType: ProjectName.ServiceDefaults
+  fullName: ProjectName.ServiceDefaults
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.ServiceDefaults
+    name: ServiceDefaults
+    href: ProjectName.ServiceDefaults.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.ServiceDefaults
+    name: ServiceDefaults
+    href: ProjectName.ServiceDefaults.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation*
+  commentId: Overload:ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation
+  href: ProjectName.ServiceDefaults.OpenApiExtensions.html#ProjectName_ServiceDefaults_OpenApiExtensions_AddOpenApiDocumentation_Microsoft_Extensions_Hosting_IHostApplicationBuilder_System_String_System_String_
+  name: AddOpenApiDocumentation
+  nameWithType: OpenApiExtensions.AddOpenApiDocumentation
+  fullName: ProjectName.ServiceDefaults.OpenApiExtensions.AddOpenApiDocumentation
+- uid: Microsoft.Extensions.Hosting.IHostApplicationBuilder
+  commentId: T:Microsoft.Extensions.Hosting.IHostApplicationBuilder
+  parent: Microsoft.Extensions.Hosting
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.hosting.ihostapplicationbuilder
+  name: IHostApplicationBuilder
+  nameWithType: IHostApplicationBuilder
+  fullName: Microsoft.Extensions.Hosting.IHostApplicationBuilder
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Microsoft.Extensions.Hosting
+  commentId: N:Microsoft.Extensions.Hosting
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Extensions.Hosting
+  nameWithType: Microsoft.Extensions.Hosting
+  fullName: Microsoft.Extensions.Hosting
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Hosting
+    name: Hosting
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.hosting
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Hosting
+    name: Hosting
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.hosting
+- uid: ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation*
+  commentId: Overload:ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation
+  href: ProjectName.ServiceDefaults.OpenApiExtensions.html#ProjectName_ServiceDefaults_OpenApiExtensions_UseOpenApiDocumentation_Microsoft_AspNetCore_Builder_WebApplication_
+  name: UseOpenApiDocumentation
+  nameWithType: OpenApiExtensions.UseOpenApiDocumentation
+  fullName: ProjectName.ServiceDefaults.OpenApiExtensions.UseOpenApiDocumentation
+- uid: Microsoft.AspNetCore.Builder.WebApplication
+  commentId: T:Microsoft.AspNetCore.Builder.WebApplication
+  parent: Microsoft.AspNetCore.Builder
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.builder.webapplication
+  name: WebApplication
+  nameWithType: WebApplication
+  fullName: Microsoft.AspNetCore.Builder.WebApplication
+- uid: Microsoft.AspNetCore.Builder
+  commentId: N:Microsoft.AspNetCore.Builder
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.Builder
+  nameWithType: Microsoft.AspNetCore.Builder
+  fullName: Microsoft.AspNetCore.Builder
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Builder
+    name: Builder
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.builder
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.Builder
+    name: Builder
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.builder

@@ -1,0 +1,635 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.Domain.ValueObjects.Persona
+  commentId: T:ProjectName.Domain.ValueObjects.Persona
+  id: Persona
+  parent: ProjectName.Domain.ValueObjects
+  children:
+  - ProjectName.Domain.ValueObjects.Persona.#ctor(System.String,System.String,System.String,System.String,System.String)
+  - ProjectName.Domain.ValueObjects.Persona.Expertise
+  - ProjectName.Domain.ValueObjects.Persona.Identity
+  - ProjectName.Domain.ValueObjects.Persona.Role
+  - ProjectName.Domain.ValueObjects.Persona.Tone
+  - ProjectName.Domain.ValueObjects.Persona.Worldview
+  langs:
+  - csharp
+  - vb
+  name: Persona
+  nameWithType: Persona
+  fullName: ProjectName.Domain.ValueObjects.Persona
+  type: Class
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Persona
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 11
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: >-
+    Represents the cognitive identity and characteristics of an Agent.
+
+    This is a Value Object, defining immutable attributes of a self-sovereign Agent.
+  example: []
+  syntax:
+    content: 'public record Persona : IEquatable<Persona>'
+    content.vb: Public Class Persona Implements IEquatable(Of Persona)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{ProjectName.Domain.ValueObjects.Persona}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: ProjectName.Domain.ValueObjects.Persona.#ctor(System.String,System.String,System.String,System.String,System.String)
+  commentId: M:ProjectName.Domain.ValueObjects.Persona.#ctor(System.String,System.String,System.String,System.String,System.String)
+  id: '#ctor(System.String,System.String,System.String,System.String,System.String)'
+  parent: ProjectName.Domain.ValueObjects.Persona
+  langs:
+  - csharp
+  - vb
+  name: Persona(string, string, string, string, string)
+  nameWithType: Persona.Persona(string, string, string, string, string)
+  fullName: ProjectName.Domain.ValueObjects.Persona.Persona(string, string, string, string, string)
+  type: Constructor
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: .ctor
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 11
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: >-
+    Represents the cognitive identity and characteristics of an Agent.
+
+    This is a Value Object, defining immutable attributes of a self-sovereign Agent.
+  example: []
+  syntax:
+    content: public Persona(string Identity, string Role, string Expertise, string Tone, string Worldview)
+    parameters:
+    - id: Identity
+      type: System.String
+      description: The Agent's "I AM" statement or primary purpose.
+    - id: Role
+      type: System.String
+      description: The formal role in the PMCR-O cycle (e.g., Planner Agent).
+    - id: Expertise
+      type: System.String
+      description: The technical domain or specialized knowledge of the Agent.
+    - id: Tone
+      type: System.String
+      description: The communicative style of the Agent (e.g., authoritative, concise).
+    - id: Worldview
+      type: System.String
+      description: The core philosophical constraints (e.g., Clean Architecture, DRY Code).
+    content.vb: Public Sub New(Identity As String, Role As String, Expertise As String, Tone As String, Worldview As String)
+  overload: ProjectName.Domain.ValueObjects.Persona.#ctor*
+  nameWithType.vb: Persona.New(String, String, String, String, String)
+  fullName.vb: ProjectName.Domain.ValueObjects.Persona.New(String, String, String, String, String)
+  name.vb: New(String, String, String, String, String)
+- uid: ProjectName.Domain.ValueObjects.Persona.Identity
+  commentId: P:ProjectName.Domain.ValueObjects.Persona.Identity
+  id: Identity
+  parent: ProjectName.Domain.ValueObjects.Persona
+  langs:
+  - csharp
+  - vb
+  name: Identity
+  nameWithType: Persona.Identity
+  fullName: ProjectName.Domain.ValueObjects.Persona.Identity
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Identity
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 12
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The Agent's "I AM" statement or primary purpose.
+  example: []
+  syntax:
+    content: public string Identity { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Identity As String
+  overload: ProjectName.Domain.ValueObjects.Persona.Identity*
+- uid: ProjectName.Domain.ValueObjects.Persona.Role
+  commentId: P:ProjectName.Domain.ValueObjects.Persona.Role
+  id: Role
+  parent: ProjectName.Domain.ValueObjects.Persona
+  langs:
+  - csharp
+  - vb
+  name: Role
+  nameWithType: Persona.Role
+  fullName: ProjectName.Domain.ValueObjects.Persona.Role
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Role
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 13
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The formal role in the PMCR-O cycle (e.g., Planner Agent).
+  example: []
+  syntax:
+    content: public string Role { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Role As String
+  overload: ProjectName.Domain.ValueObjects.Persona.Role*
+- uid: ProjectName.Domain.ValueObjects.Persona.Expertise
+  commentId: P:ProjectName.Domain.ValueObjects.Persona.Expertise
+  id: Expertise
+  parent: ProjectName.Domain.ValueObjects.Persona
+  langs:
+  - csharp
+  - vb
+  name: Expertise
+  nameWithType: Persona.Expertise
+  fullName: ProjectName.Domain.ValueObjects.Persona.Expertise
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Expertise
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 14
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The technical domain or specialized knowledge of the Agent.
+  example: []
+  syntax:
+    content: public string Expertise { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Expertise As String
+  overload: ProjectName.Domain.ValueObjects.Persona.Expertise*
+- uid: ProjectName.Domain.ValueObjects.Persona.Tone
+  commentId: P:ProjectName.Domain.ValueObjects.Persona.Tone
+  id: Tone
+  parent: ProjectName.Domain.ValueObjects.Persona
+  langs:
+  - csharp
+  - vb
+  name: Tone
+  nameWithType: Persona.Tone
+  fullName: ProjectName.Domain.ValueObjects.Persona.Tone
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Tone
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 15
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The communicative style of the Agent (e.g., authoritative, concise).
+  example: []
+  syntax:
+    content: public string Tone { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Tone As String
+  overload: ProjectName.Domain.ValueObjects.Persona.Tone*
+- uid: ProjectName.Domain.ValueObjects.Persona.Worldview
+  commentId: P:ProjectName.Domain.ValueObjects.Persona.Worldview
+  id: Worldview
+  parent: ProjectName.Domain.ValueObjects.Persona
+  langs:
+  - csharp
+  - vb
+  name: Worldview
+  nameWithType: Persona.Worldview
+  fullName: ProjectName.Domain.ValueObjects.Persona.Worldview
+  type: Property
+  source:
+    remote:
+      path: src/ProjectName.Domain/ValueObjects/Persona.cs
+      branch: develop
+      repo: https://github.com/shawndelainebellazan-spec/ProjectName.git
+    id: Worldview
+    path: ../src/ProjectName.Domain/ValueObjects/Persona.cs
+    startLine: 16
+  assemblies:
+  - ProjectName.Domain
+  namespace: ProjectName.Domain.ValueObjects
+  summary: The core philosophical constraints (e.g., Clean Architecture, DRY Code).
+  example: []
+  syntax:
+    content: public string Worldview { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Worldview As String
+  overload: ProjectName.Domain.ValueObjects.Persona.Worldview*
+references:
+- uid: ProjectName.Domain.ValueObjects
+  commentId: N:ProjectName.Domain.ValueObjects
+  href: ProjectName.html
+  name: ProjectName.Domain.ValueObjects
+  nameWithType: ProjectName.Domain.ValueObjects
+  fullName: ProjectName.Domain.ValueObjects
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Domain
+    name: Domain
+    href: ProjectName.Domain.html
+  - name: .
+  - uid: ProjectName.Domain.ValueObjects
+    name: ValueObjects
+    href: ProjectName.Domain.ValueObjects.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Domain
+    name: Domain
+    href: ProjectName.Domain.html
+  - name: .
+  - uid: ProjectName.Domain.ValueObjects
+    name: ValueObjects
+    href: ProjectName.Domain.ValueObjects.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{ProjectName.Domain.ValueObjects.Persona}
+  commentId: T:System.IEquatable{ProjectName.Domain.ValueObjects.Persona}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<Persona>
+  nameWithType: IEquatable<Persona>
+  fullName: System.IEquatable<ProjectName.Domain.ValueObjects.Persona>
+  nameWithType.vb: IEquatable(Of Persona)
+  fullName.vb: System.IEquatable(Of ProjectName.Domain.ValueObjects.Persona)
+  name.vb: IEquatable(Of Persona)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: ProjectName.Domain.ValueObjects.Persona
+    name: Persona
+    href: ProjectName.Domain.ValueObjects.Persona.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: ProjectName.Domain.ValueObjects.Persona
+    name: Persona
+    href: ProjectName.Domain.ValueObjects.Persona.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: ProjectName.Domain.ValueObjects.Persona.#ctor*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Persona.#ctor
+  href: ProjectName.Domain.ValueObjects.Persona.html#ProjectName_Domain_ValueObjects_Persona__ctor_System_String_System_String_System_String_System_String_System_String_
+  name: Persona
+  nameWithType: Persona.Persona
+  fullName: ProjectName.Domain.ValueObjects.Persona.Persona
+  nameWithType.vb: Persona.New
+  fullName.vb: ProjectName.Domain.ValueObjects.Persona.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: ProjectName.Domain.ValueObjects.Persona.Identity*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Persona.Identity
+  href: ProjectName.Domain.ValueObjects.Persona.html#ProjectName_Domain_ValueObjects_Persona_Identity
+  name: Identity
+  nameWithType: Persona.Identity
+  fullName: ProjectName.Domain.ValueObjects.Persona.Identity
+- uid: ProjectName.Domain.ValueObjects.Persona.Role*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Persona.Role
+  href: ProjectName.Domain.ValueObjects.Persona.html#ProjectName_Domain_ValueObjects_Persona_Role
+  name: Role
+  nameWithType: Persona.Role
+  fullName: ProjectName.Domain.ValueObjects.Persona.Role
+- uid: ProjectName.Domain.ValueObjects.Persona.Expertise*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Persona.Expertise
+  href: ProjectName.Domain.ValueObjects.Persona.html#ProjectName_Domain_ValueObjects_Persona_Expertise
+  name: Expertise
+  nameWithType: Persona.Expertise
+  fullName: ProjectName.Domain.ValueObjects.Persona.Expertise
+- uid: ProjectName.Domain.ValueObjects.Persona.Tone*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Persona.Tone
+  href: ProjectName.Domain.ValueObjects.Persona.html#ProjectName_Domain_ValueObjects_Persona_Tone
+  name: Tone
+  nameWithType: Persona.Tone
+  fullName: ProjectName.Domain.ValueObjects.Persona.Tone
+- uid: ProjectName.Domain.ValueObjects.Persona.Worldview*
+  commentId: Overload:ProjectName.Domain.ValueObjects.Persona.Worldview
+  href: ProjectName.Domain.ValueObjects.Persona.html#ProjectName_Domain_ValueObjects_Persona_Worldview
+  name: Worldview
+  nameWithType: Persona.Worldview
+  fullName: ProjectName.Domain.ValueObjects.Persona.Worldview

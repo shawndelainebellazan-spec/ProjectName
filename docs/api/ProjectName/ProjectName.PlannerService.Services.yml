@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.PlannerService.Services
+  commentId: N:ProjectName.PlannerService.Services
+  id: ProjectName.PlannerService.Services
+  children:
+  - ProjectName.PlannerService.Services.PlannerGrpcService
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.PlannerService.Services
+  nameWithType: ProjectName.PlannerService.Services
+  fullName: ProjectName.PlannerService.Services
+  type: Namespace
+  assemblies:
+  - ProjectName.PlannerService
+references:
+- uid: ProjectName.PlannerService.Services.PlannerGrpcService
+  commentId: T:ProjectName.PlannerService.Services.PlannerGrpcService
+  href: ProjectName.PlannerService.Services.PlannerGrpcService.html
+  name: PlannerGrpcService
+  nameWithType: PlannerGrpcService
+  fullName: ProjectName.PlannerService.Services.PlannerGrpcService

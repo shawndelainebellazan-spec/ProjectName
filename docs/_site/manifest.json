@@ -1,0 +1,52 @@
+{
+  "source_base_path": "C:/Users/org.tooensure/Desktop/AIAgentCompany/ProjectName/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "north-face-stars/mission.md",
+      "output": {
+        ".html": {
+          "relative_path": "north-face-stars/mission.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "protocols/dispute-resolution.md",
+      "output": {
+        ".html": {
+          "relative_path": "protocols/dispute-resolution.html"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

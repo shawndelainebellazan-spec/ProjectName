@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts";
+
+package plan;
+
+service PlannerAgent {
+  // Add this line
+  rpc GeneratePlan (PlanRequest) returns (PlanResponse);
+}
+
+// Add these messages
+message PlanRequest {
+  string goal = 1;
+  repeated string constraints = 2;
+  repeated string previous_failures = 3;
+}
+
+message PlanResponse {
+  string plan_json = 1;
+  double feasibility_score = 2;
+  string rationale = 3;
+}

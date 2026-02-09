@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Toensure LLC",
+  "classifications": [ "AI", "Agent", "Microservice" ],
+  "name": "PMCR-O Sovereign Agent",
+  "identity": "PMCR-O.Agent",
+  "shortName": "pmcro-agent",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "SovereignAgentTemplate",
+  "symbols": {
+    "AgentName": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "MySpecializedAgent",
+      "replaces": "SovereignAgentTemplate"
+    },
+    "Role": {
+      "type": "parameter",
+      "datatype": "choice",
+      "choices": [ "Planner", "Maker", "Checker", "Reflector", "Specialist" ],
+      "defaultValue": "Specialist"
+    },
+    "EnableFileSystem": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Injects the FileSystem MCP Client code."
+    }
+  }
+}

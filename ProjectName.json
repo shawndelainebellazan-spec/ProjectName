@@ -1,0 +1,186 @@
+{
+  "info": {
+    "_postman_id": "4867113c-5a8e-4a39-acd6-824209d94c1f",
+    "name": "PMCR-O Sovereign Agent System",
+    "description": "I AM the Sovereign Postman Collection. I manage the communication between human intent and the PMCR-O Orchestrator. Use me to trigger cognitive cycles and monitor agent performance.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System Health",
+      "item": [
+        {
+          "name": "Liveness Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/alive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alive"
+              ]
+            },
+            "description": "Checks if the Orchestrator API is alive and responsive."
+          },
+          "response": []
+        },
+        {
+          "name": "Detailed Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Aggregated health report for all connected agent services and backing resources (Postgres/Ollama)."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints related to Aspire ServiceDefaults and monitoring."
+    },
+    {
+      "name": "Phase 1: Strategic Planning",
+      "item": [
+        {
+          "name": "Generate Strategic Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"goal\": \"Build a secure, production-ready Web API using .NET 10 and Clean Architecture.\",\n    \"constraints\": [\n        \"Must use PostgreSQL for the Cognitive Trail\",\n        \"Must include triple-slash XML documentation for DocFX\",\n        \"Must implement a generic repository pattern\"\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Planner/generate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Planner",
+                "generate"
+              ]
+            },
+            "description": "I trigger the Strategic Planner Agent. I send a high-level goal and expect a deconstructed JSON blueprint in return."
+          },
+          "response": [
+            {
+              "name": "Successful Planning Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"goal\": \"Build a secure authentication service.\",\n    \"constraints\": [\"Use Bcrypt\"]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Planner/generate"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n    \"planJson\": \"{ \\\"steps\\\": [...] }\",\n    \"feasibilityScore\": 0.95,\n    \"rationale\": \"Blueprint synthesized by StrategicPlanner\",\n    \"agentIdentity\": \"StrategicPlanner_v1\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Phase 1 deconstructs intent into actionable steps."
+    },
+    {
+      "name": "Full Cognitive Cycle",
+      "item": [
+        {
+          "name": "Execute Complete Loop",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"intent\": \"Create a README.md file that describes the PMCR-O architecture in detail.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Orchestration/execute",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Orchestration",
+                "execute"
+              ]
+            },
+            "description": "I initiate the full PMCR-O loop: Plan -> Make -> Check -> Reflect. I return the final validated artifact."
+          },
+          "response": []
+        }
+      ],
+      "description": "Commands that run the entire P-M-C-R sequence."
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Response is successful', function () {",
+          "    pm.response.to.be.success;",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7144",
+      "type": "string"
+    }
+  ]
+}

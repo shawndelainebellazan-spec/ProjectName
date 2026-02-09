@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.MakerService.Services
+  commentId: N:ProjectName.MakerService.Services
+  id: ProjectName.MakerService.Services
+  children:
+  - ProjectName.MakerService.Services.MakerGrpcService
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.MakerService.Services
+  nameWithType: ProjectName.MakerService.Services
+  fullName: ProjectName.MakerService.Services
+  type: Namespace
+  assemblies:
+  - ProjectName.MakerService
+references:
+- uid: ProjectName.MakerService.Services.MakerGrpcService
+  commentId: T:ProjectName.MakerService.Services.MakerGrpcService
+  href: ProjectName.MakerService.Services.MakerGrpcService.html
+  name: MakerGrpcService
+  nameWithType: MakerGrpcService
+  fullName: ProjectName.MakerService.Services.MakerGrpcService

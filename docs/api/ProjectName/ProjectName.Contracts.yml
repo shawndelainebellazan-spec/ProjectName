@@ -1,0 +1,306 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.Contracts
+  commentId: N:ProjectName.Contracts
+  id: ProjectName.Contracts
+  children:
+  - ProjectName.Contracts.CheckerAgent
+  - ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+  - ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+  - ProjectName.Contracts.CheckerReflection
+  - ProjectName.Contracts.MakerAgent
+  - ProjectName.Contracts.MakerAgent.MakerAgentBase
+  - ProjectName.Contracts.MakerAgent.MakerAgentClient
+  - ProjectName.Contracts.MakerReflection
+  - ProjectName.Contracts.PlanRequest
+  - ProjectName.Contracts.PlanResponse
+  - ProjectName.Contracts.PlannerAgent
+  - ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+  - ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+  - ProjectName.Contracts.PlannerReflection
+  - ProjectName.Contracts.ReflectorAgent
+  - ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+  - ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+  - ProjectName.Contracts.ReflectorReflection
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.Contracts
+  nameWithType: ProjectName.Contracts
+  fullName: ProjectName.Contracts
+  type: Namespace
+  assemblies:
+  - ProjectName.CheckerService
+references:
+- uid: ProjectName.Contracts.CheckerReflection
+  commentId: T:ProjectName.Contracts.CheckerReflection
+  href: ProjectName.Contracts.CheckerReflection.html
+  name: CheckerReflection
+  nameWithType: CheckerReflection
+  fullName: ProjectName.Contracts.CheckerReflection
+- uid: ProjectName.Contracts.CheckerAgent
+  commentId: T:ProjectName.Contracts.CheckerAgent
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.CheckerAgent.html
+  name: CheckerAgent
+  nameWithType: CheckerAgent
+  fullName: ProjectName.Contracts.CheckerAgent
+- uid: ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+  commentId: T:ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.CheckerAgent.html
+  name: CheckerAgent.CheckerAgentBase
+  nameWithType: CheckerAgent.CheckerAgentBase
+  fullName: ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+  spec.csharp:
+  - uid: ProjectName.Contracts.CheckerAgent
+    name: CheckerAgent
+    href: ProjectName.Contracts.CheckerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+    name: CheckerAgentBase
+    href: ProjectName.Contracts.CheckerAgent.CheckerAgentBase.html
+  spec.vb:
+  - uid: ProjectName.Contracts.CheckerAgent
+    name: CheckerAgent
+    href: ProjectName.Contracts.CheckerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+    name: CheckerAgentBase
+    href: ProjectName.Contracts.CheckerAgent.CheckerAgentBase.html
+- uid: ProjectName.Contracts.PlannerReflection
+  commentId: T:ProjectName.Contracts.PlannerReflection
+  href: ProjectName.Contracts.PlannerReflection.html
+  name: PlannerReflection
+  nameWithType: PlannerReflection
+  fullName: ProjectName.Contracts.PlannerReflection
+- uid: ProjectName.Contracts.PlanRequest
+  commentId: T:ProjectName.Contracts.PlanRequest
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.PlanRequest.html
+  name: PlanRequest
+  nameWithType: PlanRequest
+  fullName: ProjectName.Contracts.PlanRequest
+- uid: ProjectName.Contracts.PlanResponse
+  commentId: T:ProjectName.Contracts.PlanResponse
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.PlanResponse.html
+  name: PlanResponse
+  nameWithType: PlanResponse
+  fullName: ProjectName.Contracts.PlanResponse
+- uid: ProjectName.Contracts.PlannerAgent
+  commentId: T:ProjectName.Contracts.PlannerAgent
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.PlannerAgent.html
+  name: PlannerAgent
+  nameWithType: PlannerAgent
+  fullName: ProjectName.Contracts.PlannerAgent
+- uid: ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+  commentId: T:ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.PlannerAgent.html
+  name: PlannerAgent.PlannerAgentBase
+  nameWithType: PlannerAgent.PlannerAgentBase
+  fullName: ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+  spec.csharp:
+  - uid: ProjectName.Contracts.PlannerAgent
+    name: PlannerAgent
+    href: ProjectName.Contracts.PlannerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+    name: PlannerAgentBase
+    href: ProjectName.Contracts.PlannerAgent.PlannerAgentBase.html
+  spec.vb:
+  - uid: ProjectName.Contracts.PlannerAgent
+    name: PlannerAgent
+    href: ProjectName.Contracts.PlannerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+    name: PlannerAgentBase
+    href: ProjectName.Contracts.PlannerAgent.PlannerAgentBase.html
+- uid: ProjectName.Contracts.MakerReflection
+  commentId: T:ProjectName.Contracts.MakerReflection
+  href: ProjectName.Contracts.MakerReflection.html
+  name: MakerReflection
+  nameWithType: MakerReflection
+  fullName: ProjectName.Contracts.MakerReflection
+- uid: ProjectName.Contracts.MakerAgent
+  commentId: T:ProjectName.Contracts.MakerAgent
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.MakerAgent.html
+  name: MakerAgent
+  nameWithType: MakerAgent
+  fullName: ProjectName.Contracts.MakerAgent
+- uid: ProjectName.Contracts.MakerAgent.MakerAgentBase
+  commentId: T:ProjectName.Contracts.MakerAgent.MakerAgentBase
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.MakerAgent.html
+  name: MakerAgent.MakerAgentBase
+  nameWithType: MakerAgent.MakerAgentBase
+  fullName: ProjectName.Contracts.MakerAgent.MakerAgentBase
+  spec.csharp:
+  - uid: ProjectName.Contracts.MakerAgent
+    name: MakerAgent
+    href: ProjectName.Contracts.MakerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.MakerAgent.MakerAgentBase
+    name: MakerAgentBase
+    href: ProjectName.Contracts.MakerAgent.MakerAgentBase.html
+  spec.vb:
+  - uid: ProjectName.Contracts.MakerAgent
+    name: MakerAgent
+    href: ProjectName.Contracts.MakerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.MakerAgent.MakerAgentBase
+    name: MakerAgentBase
+    href: ProjectName.Contracts.MakerAgent.MakerAgentBase.html
+- uid: ProjectName.Contracts.ReflectorReflection
+  commentId: T:ProjectName.Contracts.ReflectorReflection
+  href: ProjectName.Contracts.ReflectorReflection.html
+  name: ReflectorReflection
+  nameWithType: ReflectorReflection
+  fullName: ProjectName.Contracts.ReflectorReflection
+- uid: ProjectName.Contracts.ReflectorAgent
+  commentId: T:ProjectName.Contracts.ReflectorAgent
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.ReflectorAgent.html
+  name: ReflectorAgent
+  nameWithType: ReflectorAgent
+  fullName: ProjectName.Contracts.ReflectorAgent
+- uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+  commentId: T:ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.ReflectorAgent.html
+  name: ReflectorAgent.ReflectorAgentBase
+  nameWithType: ReflectorAgent.ReflectorAgentBase
+  fullName: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+  spec.csharp:
+  - uid: ProjectName.Contracts.ReflectorAgent
+    name: ReflectorAgent
+    href: ProjectName.Contracts.ReflectorAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+    name: ReflectorAgentBase
+    href: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase.html
+  spec.vb:
+  - uid: ProjectName.Contracts.ReflectorAgent
+    name: ReflectorAgent
+    href: ProjectName.Contracts.ReflectorAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+    name: ReflectorAgentBase
+    href: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase.html
+- uid: ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+  commentId: T:ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.PlannerAgent.html
+  name: PlannerAgent.PlannerAgentClient
+  nameWithType: PlannerAgent.PlannerAgentClient
+  fullName: ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+  spec.csharp:
+  - uid: ProjectName.Contracts.PlannerAgent
+    name: PlannerAgent
+    href: ProjectName.Contracts.PlannerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+    name: PlannerAgentClient
+    href: ProjectName.Contracts.PlannerAgent.PlannerAgentClient.html
+  spec.vb:
+  - uid: ProjectName.Contracts.PlannerAgent
+    name: PlannerAgent
+    href: ProjectName.Contracts.PlannerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+    name: PlannerAgentClient
+    href: ProjectName.Contracts.PlannerAgent.PlannerAgentClient.html
+- uid: ProjectName.Contracts.MakerAgent.MakerAgentClient
+  commentId: T:ProjectName.Contracts.MakerAgent.MakerAgentClient
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.MakerAgent.html
+  name: MakerAgent.MakerAgentClient
+  nameWithType: MakerAgent.MakerAgentClient
+  fullName: ProjectName.Contracts.MakerAgent.MakerAgentClient
+  spec.csharp:
+  - uid: ProjectName.Contracts.MakerAgent
+    name: MakerAgent
+    href: ProjectName.Contracts.MakerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.MakerAgent.MakerAgentClient
+    name: MakerAgentClient
+    href: ProjectName.Contracts.MakerAgent.MakerAgentClient.html
+  spec.vb:
+  - uid: ProjectName.Contracts.MakerAgent
+    name: MakerAgent
+    href: ProjectName.Contracts.MakerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.MakerAgent.MakerAgentClient
+    name: MakerAgentClient
+    href: ProjectName.Contracts.MakerAgent.MakerAgentClient.html
+- uid: ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+  commentId: T:ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.CheckerAgent.html
+  name: CheckerAgent.CheckerAgentClient
+  nameWithType: CheckerAgent.CheckerAgentClient
+  fullName: ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+  spec.csharp:
+  - uid: ProjectName.Contracts.CheckerAgent
+    name: CheckerAgent
+    href: ProjectName.Contracts.CheckerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+    name: CheckerAgentClient
+    href: ProjectName.Contracts.CheckerAgent.CheckerAgentClient.html
+  spec.vb:
+  - uid: ProjectName.Contracts.CheckerAgent
+    name: CheckerAgent
+    href: ProjectName.Contracts.CheckerAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+    name: CheckerAgentClient
+    href: ProjectName.Contracts.CheckerAgent.CheckerAgentClient.html
+- uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+  commentId: T:ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+  parent: ProjectName.Contracts
+  href: ProjectName.Contracts.ReflectorAgent.html
+  name: ReflectorAgent.ReflectorAgentClient
+  nameWithType: ReflectorAgent.ReflectorAgentClient
+  fullName: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+  spec.csharp:
+  - uid: ProjectName.Contracts.ReflectorAgent
+    name: ReflectorAgent
+    href: ProjectName.Contracts.ReflectorAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+    name: ReflectorAgentClient
+    href: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient.html
+  spec.vb:
+  - uid: ProjectName.Contracts.ReflectorAgent
+    name: ReflectorAgent
+    href: ProjectName.Contracts.ReflectorAgent.html
+  - name: .
+  - uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+    name: ReflectorAgentClient
+    href: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient.html
+- uid: ProjectName.Contracts
+  commentId: N:ProjectName.Contracts
+  href: ProjectName.html
+  name: ProjectName.Contracts
+  nameWithType: ProjectName.Contracts
+  fullName: ProjectName.Contracts
+  spec.csharp:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Contracts
+    name: Contracts
+    href: ProjectName.Contracts.html
+  spec.vb:
+  - uid: ProjectName
+    name: ProjectName
+    href: ProjectName.html
+  - name: .
+  - uid: ProjectName.Contracts
+    name: Contracts
+    href: ProjectName.Contracts.html

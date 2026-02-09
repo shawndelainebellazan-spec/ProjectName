@@ -1,19 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-	<PropertyGroup>
-		<UserSecretsId>05c350b3-e03b-424c-9587-435919e92acd</UserSecretsId>
-		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-		<DockerfileContext>..\..</DockerfileContext>
-	</PropertyGroup>
-	
+
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" />
-		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
+		<PackageReference Include="ModelContextProtocol" />
+		<PackageReference Include="ModelContextProtocol.AspNetCore" />
+		<PackageReference Include="ModelContextProtocol.Core" />
 	</ItemGroup>
-	
+
 	<ItemGroup>
-	  <Folder Include="Protos\" />
-	  <Folder Include="Services\" />
+		<ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
+		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
+	</ItemGroup>
+
+	<!-- Link to shared proto file with Server-side generation -->
+	<ItemGroup>
+		<Protobuf Include="..\ProjectName.Contracts\Protos\maker.proto" Link="Protos\maker.proto" GrpcServices="Server" />
 	</ItemGroup>
 
 </Project>

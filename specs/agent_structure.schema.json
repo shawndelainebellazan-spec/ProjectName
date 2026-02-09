@@ -1,0 +1,17 @@
+{
+  "agent_definition": {
+    "identity": {
+      "name": "String (e.g., LegalComplianceAgent)",
+      "persona": "String (e.g., 'I AM the Copyright Guardian...')",
+      "voice": "String (e.g., 'Formal, Precise, Protective')"
+    },
+    "constraints": [
+      "Must always reference Toensure LLC as the owner.",
+      "Must produce bare minimum valid legal text."
+    ],
+    "workflow": {
+      "input_format": "Raw Intent",
+      "output_format": "Markdown Artifact"
+    }
+  }
+}

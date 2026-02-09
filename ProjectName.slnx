@@ -1,7 +1,20 @@
 <Solution>
+  <Folder Name="/src/" />
+  <Project Path="src/ProjectName.AgentLibrary/ProjectName.AgentLibrary.csproj" Id="a60c8880-c802-4422-b005-e041c8793259" />
   <Project Path="src/ProjectName.AppHost/ProjectName.AppHost.csproj" />
+  <Project Path="src/ProjectName.Application/ProjectName.Application.csproj" />
   <Project Path="src/ProjectName.CheckerService/ProjectName.CheckerService.csproj" />
+  <Project Path="src/ProjectName.Contracts/ProjectName.Contracts.csproj" />
+  <Project Path="src/ProjectName.Core/ProjectName.Core.csproj" />
+  <Project Path="src/ProjectName.Domain/ProjectName.Domain.csproj" />
+  <Project Path="src/ProjectName.Infrastructure/ProjectName.Infrastructure.csproj" />
   <Project Path="src/ProjectName.MakerService/ProjectName.MakerService.csproj" />
+  <Project Path="src/ProjectName.Mcp.Cecil/ProjectName.Mcp.Cecil.csproj" Id="3193a429-30b2-4120-8c67-28023734d6af" />
+  <Project Path="src/ProjectName.Mcp.CliExecutor/ProjectName.Mcp.CliExecutor.csproj" Id="d8f608c0-515a-4a21-9d3b-8298848fea4e" />
+  <Project Path="src/ProjectName.Mcp.FileSystem/ProjectName.Mcp.FileSystem.csproj" />
+  <Project Path="src/ProjectName.Mcp.Reflection/ProjectName.Mcp.Reflection.csproj" Id="0afa00bc-43f8-4d13-8cd2-59a51e5a62b2" />
+  <Project Path="src/ProjectName.Mcp.Roslyn/ProjectName.Mcp.Roslyn.csproj" Id="c29598f4-4bb6-4dde-ba08-dc440245677a" />
+  <Project Path="src/ProjectName.Mcp.WebSearch/ProjectName.Mcp.WebSearch.csproj" Id="11a9d983-f471-49fb-8609-9a19beca5987" />
   <Project Path="src/ProjectName.OrchestratorApi/ProjectName.OrchestratorApi.csproj" />
   <Project Path="src/ProjectName.PlannerService/ProjectName.PlannerService.csproj" />
   <Project Path="src/ProjectName.ReflectorService/ProjectName.ReflectorService.csproj" />

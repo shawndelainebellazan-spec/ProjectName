@@ -1,0 +1,21 @@
+{
+  "metadata": [
+    {
+      "src": [ { "src": "../src", "files": [ "**/*.csproj" ], "exclude": [ "**/bin/**", "**/obj/**" ] } ],
+      "dest": "api/ProjectName"
+    }
+  ],
+  "build": {
+    "content": [
+      { "files": [ "api/toc.yml", "api/*.md" ] },
+      { "files": [ "**/*.md", "toc.yml" ], "exclude": [ "README.md", "**/obj/**", "**/bin/**" ] }
+    ],
+    "resource": [ { "files": [ "images/**" ] } ],
+    "dest": "_site",
+    "globalMetadata": {
+      "_appName": "PMCR-O Sovereign Agent System",
+      "_appTitle": "North Face Stars - Cognitive Architecture",
+      "_enableSearch": true
+    }
+  }
+}

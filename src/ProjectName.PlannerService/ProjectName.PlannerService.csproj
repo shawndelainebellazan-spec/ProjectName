@@ -1,18 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-	<PropertyGroup>
-		<UserSecretsId>1cb4fbae-0626-4428-8dc7-c7a46832800c</UserSecretsId>
-		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-		<DockerfileContext>..\..</DockerfileContext>
-	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" />
-		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
+		<PackageReference Include="Microsoft.Agents.AI" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Services\" />
+		<ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
+		<ProjectReference Include="..\ProjectName.Domain\ProjectName.Domain.csproj" />
+		<ProjectReference Include="..\ProjectName.Infrastructure\ProjectName.Infrastructure.csproj" />
+		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
+	</ItemGroup>
+
+	<!-- Link to shared proto file with Server-side generation -->
+	<ItemGroup>
+		<Protobuf Include="..\ProjectName.Contracts\Protos\planner.proto" Link="Protos\planner.proto" GrpcServices="Server" />
 	</ItemGroup>
 
 </Project>

@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.ReflectorService.Services
+  commentId: N:ProjectName.ReflectorService.Services
+  id: ProjectName.ReflectorService.Services
+  children:
+  - ProjectName.ReflectorService.Services.ReflectorGrpcService
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.ReflectorService.Services
+  nameWithType: ProjectName.ReflectorService.Services
+  fullName: ProjectName.ReflectorService.Services
+  type: Namespace
+  assemblies:
+  - ProjectName.ReflectorService
+references:
+- uid: ProjectName.ReflectorService.Services.ReflectorGrpcService
+  commentId: T:ProjectName.ReflectorService.Services.ReflectorGrpcService
+  href: ProjectName.ReflectorService.Services.ReflectorGrpcService.html
+  name: ReflectorGrpcService
+  nameWithType: ReflectorGrpcService
+  fullName: ProjectName.ReflectorService.Services.ReflectorGrpcService

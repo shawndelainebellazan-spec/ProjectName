@@ -1,0 +1,161 @@
+### YamlMime:TableOfContent
+items:
+- uid: ProjectName.CheckerService.Services
+  name: ProjectName.CheckerService.Services
+  type: Namespace
+  items:
+  - uid: ProjectName.CheckerService.Services.CheckerGrpcService
+    name: CheckerGrpcService
+    type: Class
+- uid: ProjectName.Contracts
+  name: ProjectName.Contracts
+  type: Namespace
+  items:
+  - uid: ProjectName.Contracts.CheckerAgent
+    name: CheckerAgent
+    type: Class
+  - uid: ProjectName.Contracts.CheckerAgent.CheckerAgentBase
+    name: CheckerAgent.CheckerAgentBase
+    type: Class
+  - uid: ProjectName.Contracts.CheckerAgent.CheckerAgentClient
+    name: CheckerAgent.CheckerAgentClient
+    type: Class
+  - uid: ProjectName.Contracts.CheckerReflection
+    name: CheckerReflection
+    type: Class
+  - uid: ProjectName.Contracts.MakerAgent
+    name: MakerAgent
+    type: Class
+  - uid: ProjectName.Contracts.MakerAgent.MakerAgentBase
+    name: MakerAgent.MakerAgentBase
+    type: Class
+  - uid: ProjectName.Contracts.MakerAgent.MakerAgentClient
+    name: MakerAgent.MakerAgentClient
+    type: Class
+  - uid: ProjectName.Contracts.MakerReflection
+    name: MakerReflection
+    type: Class
+  - uid: ProjectName.Contracts.PlanRequest
+    name: PlanRequest
+    type: Class
+  - uid: ProjectName.Contracts.PlanResponse
+    name: PlanResponse
+    type: Class
+  - uid: ProjectName.Contracts.PlannerAgent
+    name: PlannerAgent
+    type: Class
+  - uid: ProjectName.Contracts.PlannerAgent.PlannerAgentBase
+    name: PlannerAgent.PlannerAgentBase
+    type: Class
+  - uid: ProjectName.Contracts.PlannerAgent.PlannerAgentClient
+    name: PlannerAgent.PlannerAgentClient
+    type: Class
+  - uid: ProjectName.Contracts.PlannerReflection
+    name: PlannerReflection
+    type: Class
+  - uid: ProjectName.Contracts.ReflectorAgent
+    name: ReflectorAgent
+    type: Class
+  - uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentBase
+    name: ReflectorAgent.ReflectorAgentBase
+    type: Class
+  - uid: ProjectName.Contracts.ReflectorAgent.ReflectorAgentClient
+    name: ReflectorAgent.ReflectorAgentClient
+    type: Class
+  - uid: ProjectName.Contracts.ReflectorReflection
+    name: ReflectorReflection
+    type: Class
+- uid: ProjectName.Domain.Entities
+  name: ProjectName.Domain.Entities
+  type: Namespace
+  items:
+  - uid: ProjectName.Domain.Entities.Agent
+    name: Agent
+    type: Class
+- uid: ProjectName.Domain.ValueObjects
+  name: ProjectName.Domain.ValueObjects
+  type: Namespace
+  items:
+  - uid: ProjectName.Domain.ValueObjects.Persona
+    name: Persona
+    type: Class
+  - uid: ProjectName.Domain.ValueObjects.Prompt
+    name: Prompt
+    type: Class
+- uid: ProjectName.MakerService.Services
+  name: ProjectName.MakerService.Services
+  type: Namespace
+  items:
+  - uid: ProjectName.MakerService.Services.MakerGrpcService
+    name: MakerGrpcService
+    type: Class
+- uid: ProjectName.OrchestratorApi.Agents
+  name: ProjectName.OrchestratorApi.Agents
+  type: Namespace
+  items:
+  - uid: ProjectName.OrchestratorApi.Agents.ConstraintGovernorAgent
+    name: ConstraintGovernorAgent
+    type: Class
+- uid: ProjectName.OrchestratorApi.Controllers
+  name: ProjectName.OrchestratorApi.Controllers
+  type: Namespace
+  items:
+  - uid: ProjectName.OrchestratorApi.Controllers.PlanRequestDto
+    name: PlanRequestDto
+    type: Class
+  - uid: ProjectName.OrchestratorApi.Controllers.PlanResultDto
+    name: PlanResultDto
+    type: Class
+  - uid: ProjectName.OrchestratorApi.Controllers.PlannerController
+    name: PlannerController
+    type: Class
+- uid: ProjectName.PlannerService.Services
+  name: ProjectName.PlannerService.Services
+  type: Namespace
+  items:
+  - uid: ProjectName.PlannerService.Services.PlannerGrpcService
+    name: PlannerGrpcService
+    type: Class
+- uid: ProjectName.ReflectorService.Services
+  name: ProjectName.ReflectorService.Services
+  type: Namespace
+  items:
+  - uid: ProjectName.ReflectorService.Services.ReflectorGrpcService
+    name: ReflectorGrpcService
+    type: Class
+- uid: ProjectName.ServiceDefaults
+  name: ProjectName.ServiceDefaults
+  type: Namespace
+  items:
+  - uid: ProjectName.ServiceDefaults.AgentExtensions
+    name: AgentExtensions
+    type: Class
+  - uid: ProjectName.ServiceDefaults.Extensions
+    name: Extensions
+    type: Class
+  - uid: ProjectName.ServiceDefaults.OpenApiExtensions
+    name: OpenApiExtensions
+    type: Class
+- uid: Projects
+  name: Projects
+  type: Namespace
+  items:
+  - uid: Projects.ProjectName_AppHost
+    name: ProjectName_AppHost
+    type: Class
+  - uid: Projects.ProjectName_CheckerService
+    name: ProjectName_CheckerService
+    type: Class
+  - uid: Projects.ProjectName_MakerService
+    name: ProjectName_MakerService
+    type: Class
+  - uid: Projects.ProjectName_OrchestratorApi
+    name: ProjectName_OrchestratorApi
+    type: Class
+  - uid: Projects.ProjectName_PlannerService
+    name: ProjectName_PlannerService
+    type: Class
+  - uid: Projects.ProjectName_ReflectorService
+    name: ProjectName_ReflectorService
+    type: Class
+memberLayout: SamePage

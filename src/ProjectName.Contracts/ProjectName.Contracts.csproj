@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore" />
+		<PackageReference Include="Grpc.Tools">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Agent service definitions -->
+		<Protobuf Include="Protos\planner.proto" GrpcServices="Server" />
+		<Protobuf Include="Protos\maker.proto" GrpcServices="Server" />
+		<Protobuf Include="Protos\checker.proto" GrpcServices="Server" />
+		<Protobuf Include="Protos\reflector.proto" GrpcServices="Server" />
+	</ItemGroup>
+
+</Project>

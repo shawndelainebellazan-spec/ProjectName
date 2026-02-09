@@ -1,0 +1,30 @@
+### YamlMime:TableOfContents
+- name: Core Cognitive Architecture
+  href: ProjectName.Domain.yml
+  items:
+  - name: Entities
+    href: ProjectName.Domain.Entities.yml
+  - name: Value Objects
+    href: ProjectName.Domain.ValueObjects.yml
+- name: 1. Orchestration Layer (API Gateway)
+  href: ProjectName.OrchestratorApi.yml
+- name: 2. Contracts & Communication
+  href: ProjectName.Contracts.yml
+- name: 3. PMCR Agents (gRPC Services)
+  items:
+  - name: Planner Agent (P)
+    href: ProjectName.PlannerService.yml
+  - name: Maker Agent (M)
+    href: ProjectName.MakerService.yml
+  - name: Checker Agent (C)
+    href: ProjectName.CheckerService.yml
+  - name: Reflector Agent (R)
+    href: ProjectName.ReflectorService.yml
+- name: 4. Infrastructure & Defaults
+  items:
+  - name: Shared Defaults
+    href: ProjectName.ServiceDefaults.yml
+  - name: Application Layer
+    href: ProjectName.Application.yml
+  - name: Infrastructure Layer
+    href: ProjectName.Infrastructure.yml

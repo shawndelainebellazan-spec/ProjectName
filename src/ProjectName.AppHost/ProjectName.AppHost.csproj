@@ -14,6 +14,7 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\ProjectName.CheckerService\ProjectName.CheckerService.csproj" />
 	  <ProjectReference Include="..\ProjectName.MakerService\ProjectName.MakerService.csproj" />
+	  <ProjectReference Include="..\ProjectName.Mcp.FileSystem\ProjectName.Mcp.FileSystem.csproj" />
 	  <ProjectReference Include="..\ProjectName.OrchestratorApi\ProjectName.OrchestratorApi.csproj" />
 	  <ProjectReference Include="..\ProjectName.PlannerService\ProjectName.PlannerService.csproj" />
 	  <ProjectReference Include="..\ProjectName.ReflectorService\ProjectName.ReflectorService.csproj" />

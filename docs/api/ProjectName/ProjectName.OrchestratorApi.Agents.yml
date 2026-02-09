@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: ProjectName.OrchestratorApi.Agents
+  commentId: N:ProjectName.OrchestratorApi.Agents
+  id: ProjectName.OrchestratorApi.Agents
+  children:
+  - ProjectName.OrchestratorApi.Agents.ConstraintGovernorAgent
+  langs:
+  - csharp
+  - vb
+  name: ProjectName.OrchestratorApi.Agents
+  nameWithType: ProjectName.OrchestratorApi.Agents
+  fullName: ProjectName.OrchestratorApi.Agents
+  type: Namespace
+  assemblies:
+  - ProjectName.OrchestratorApi
+references:
+- uid: ProjectName.OrchestratorApi.Agents.ConstraintGovernorAgent
+  commentId: T:ProjectName.OrchestratorApi.Agents.ConstraintGovernorAgent
+  href: ProjectName.OrchestratorApi.Agents.ConstraintGovernorAgent.html
+  name: ConstraintGovernorAgent
+  nameWithType: ConstraintGovernorAgent
+  fullName: ProjectName.OrchestratorApi.Agents.ConstraintGovernorAgent

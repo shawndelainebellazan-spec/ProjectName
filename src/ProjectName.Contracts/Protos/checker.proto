@@ -1,0 +1,15 @@
+syntax = "proto3";
+option csharp_namespace = "ProjectName.Contracts";
+package check;
+
+service CheckerAgent {
+  rpc ValidateArtifact (CheckerRequest) returns (CheckerResponse);
+}
+
+message CheckerRequest {
+  string artifact = 1;
+}
+
+message CheckerResponse {
+  string report = 1;
+}

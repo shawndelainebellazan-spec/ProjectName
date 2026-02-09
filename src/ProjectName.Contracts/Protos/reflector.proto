@@ -1,0 +1,17 @@
+syntax = "proto3";
+option csharp_namespace = "ProjectName.Contracts";
+package reflector;
+
+service ReflectorAgent {
+  rpc Reflect (ReflectorRequest) returns (ReflectorResponse);
+}
+
+message ReflectorRequest {
+  string plan = 1;
+  string result = 2;
+  string validation = 3;
+}
+
+message ReflectorResponse {
+  string insights = 1;
+}
