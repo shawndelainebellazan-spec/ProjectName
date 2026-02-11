@@ -135,19 +135,18 @@ public class CecilTools
             }
 
             _logger.LogInformation("I am inspecting IL for: {TypeName}.{MethodName}", typeName, methodName);
-
             var ilInstructions = method.Body != null
-                ? method.Body.Instructions.Select((inst, index) => new
-                {
-                    offset = inst.Offset,
-                    index,
-                    opcode = inst.OpCode.ToString(),
-                    operand = inst.Operand?.ToString() ?? "null"
-                }).ToList()
-                : new List<object>();
+    ? method.Body.Instructions.Select((inst, index) => (object)new
+    {
+        offset = inst.Offset,
+        index,
+        opcode = inst.OpCode.ToString(),
+        operand = inst.Operand?.ToString() ?? "null"
+    }).ToList()
+    : new List<object>();
 
             var localVariables = method.Body != null
-                ? method.Body.Variables.Select(v => new
+                ? method.Body.Variables.Select(v => (object)new
                 {
                     index = v.Index,
                     type = v.VariableType.FullName
