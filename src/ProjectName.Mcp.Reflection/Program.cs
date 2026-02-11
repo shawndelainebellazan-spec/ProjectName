@@ -1,29 +1,32 @@
 using ModelContextProtocol.AspNetCore;
-using Microsoft.AspNetCore.Builder;
-using ProjectName.ServiceDefaults;
 using ProjectName.Mcp.Reflection.Tools;
+using ProjectName.Mcp.Reflection.Resources;
+using ProjectName.Mcp.Reflection.Prompts;
+using ProjectName.Mcp.Reflection.Configuration;
+using ProjectName.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. I AM the Reflection MCP Service. I provide .NET assembly introspection capabilities.
+// 1. Service Discovery & Telemetry
 builder.AddServiceDefaults();
 
-// 2. Register MCP Server and discovery
+// 2. Register Reflection Sandbox Configuration
+builder.Services.AddSingleton<ReflectionConfig>();
+
+// 3. Register the 3 Pillars using the High-Level SDK
 builder.Services.AddMcpServer()
     .WithHttpTransport()
-    .WithToolsFromAssembly(typeof(ReflectionTools).Assembly);
-
-// 3. Register the ReflectionTools for DI
-builder.Services.AddSingleton<ReflectionTools>();
+    .WithTools<ReflectionTools>()
+    .WithResources<ReflectionResources>()
+    .WithPrompts<ReflectionPrompts>();
 
 var app = builder.Build();
 
-// 4. Map the protocol endpoint
-// The agents will connect to: http://mcp-reflection/mcp/sse
+// 4. Map the standard MCP endpoint
 app.MapMcp("/mcp");
 
 app.MapDefaultEndpoints();
 
-app.Logger.LogInformation("I AM ready. Reflection MCP Server started.");
+app.Logger.LogInformation("I AM THE REFLECTION MCP. METADATA IS VISION.");
 
 await app.RunAsync();

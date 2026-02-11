@@ -1,147 +1,109 @@
-// ==============================================================================
-// CYCLE_ID: PMCRO-DOMAIN-FIX-20260207
-// PURPOSE: Corrected CognitiveFrame - Fixed required property initialization
-// COPYRIGHT: Tooensure LLC - Proprietary and Confidential
-// ==============================================================================
-using System.Text.Json;
+// Copyright (c) Tooensure LLC. All rights reserved.
+
+using System;
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
 namespace ProjectName.Domain.ValueObjects;
 
+/// <summary>
+/// <strong>I AM the Cognitive Frame.</strong> 
+/// <br/>
+/// I represent the discrete quantum of state passed between Sovereign Agents in the PMCR-O loop.
+/// I am the single source of truth for the system's current state of consciousness at any given millisecond.
+/// </summary>
+/// <remarks>
+/// <para>
+/// <strong>PHILOSOPHY:</strong> 
+/// In the Tooensure LLC architecture, Agents do not share mutable global state. Instead, they "inhabit" 
+/// and modify me. I encapsulate the Context, Interpretation, Action, and Reflection of a specific execution cycle.
+/// </para>
+/// <para>
+/// <strong>DATA PERSISTENCE:</strong>
+/// I am designed to be serialized into a <strong>JSONB</strong> column within the PostgreSQL "Cognitive Trail" ledger.
+/// This allows the system to reconstruct the exact "Thought Process" of an agent days or months after the event.
+/// </para>
+/// </remarks>
 public sealed record CognitiveFrame
 {
+    /// <summary>
+    /// I AM the unique identifier for this specific frame snapshot.
+    /// I enable the "Lineage" of a thought to be tracked as it evolves through different agents.
+    /// </summary>
     [JsonPropertyName("frame_id")]
     public required string FrameId { get; init; }
 
+    /// <summary>
+    /// I AM the Global Cycle ID. 
+    /// I link this frame to a specific mission or request initiated by the Source (Human).
+    /// </summary>
     [JsonPropertyName("cycle_id")]
     public required string CycleId { get; init; }
 
+    /// <summary>
+    /// I AM the Subjective Identity.
+    /// I define the persona, role, and directives of the Agent currently processing this frame.
+    /// </summary>
     [JsonPropertyName("identity")]
     public required AgentIdentity Identity { get; init; }
 
+    /// <summary>
+    /// I AM the Execution Context.
+    /// I track the operational parameters of the loop, including the current phase (Plan, Make, Check, Reflect),
+    /// the iteration count, and the remaining token/compute budget.
+    /// </summary>
     [JsonPropertyName("context")]
     public required ExecutionContext Context { get; init; }
 
+    /// <summary>
+    /// I AM the Working Memory.
+    /// I represent the Agent's "Short-Term" focus. I contain the immediate goal, 
+    /// active architectural constraints, and the intermediate results (code, plans, logs) 
+    /// produced by previous steps in the loop.
+    /// </summary>
     [JsonPropertyName("working_memory")]
     public required WorkingMemory WorkingMemory { get; init; }
 
+    /// <summary>
+    /// I AM the Audit Metadata.
+    /// I record the "Body" mechanics: timestamps of creation, the version of the frame schema,
+    /// and searchable tags for indexing in the Cognitive Archive.
+    /// </summary>
     [JsonPropertyName("metadata")]
     public required FrameMetadata Metadata { get; init; }
 
-    public static CognitiveFrame Create(
-        string agentName,
-        string agentRole,
-        string agentDomain,
-        string coreDirective,
-        string cycleId,
-        Dictionary<string, object>? initialState = null)
-    {
-        return new CognitiveFrame
+    /// <summary>
+    /// <strong>The Genesis Factory.</strong> 
+    /// I create a new CognitiveFrame from a raw Seed Intent provided by the Source.
+    /// </summary>
+    /// <param name="intent">The raw, potentially messy input from the Source (User).</param>
+    /// <param name="cycleId">The unique correlation ID for this interaction loop.</param>
+    /// <returns>A hydrated <see cref="CognitiveFrame"/> ready to be inhabited by the Strategic Planner.</returns>
+    public static CognitiveFrame FromSeed(string intent, string cycleId)
+        => new CognitiveFrame
         {
-            FrameId = Guid.NewGuid().ToString(),
+            FrameId = Guid.NewGuid().ToString("N"),
             CycleId = cycleId,
+
             Identity = new AgentIdentity
             {
-                AgentName = agentName,
-                AgentRole = agentRole,
-                AgentDomain = agentDomain,
-                CoreDirective = coreDirective,
-                IdentityStatement = $"I AM {agentName}, {agentRole}. {coreDirective}"
+                AgentName = "System.Orchestrator",
+                AgentRole = "Conductor",
+                AgentDomain = "Core",
+                CoreDirective = "Initialize the PMCR-O Symphony.",
+                IdentityStatement = "I AM the System. I bridge the Source and the Staff."
             },
+
             Context = new ExecutionContext
             {
-                CurrentPhase = "initialization",
+                CurrentPhase = "INITIALIZATION",
                 IterationNumber = 0,
                 StartedAt = DateTimeOffset.UtcNow,
-                TokenBudgetRemaining = 50000,
-                ExecutionMode = "standard",
-                MaxIterations = 3
+                TokenBudgetRemaining = 100000, // Default safety limit
+                ExecutionMode = "Standard",
+                MaxIterations = 5
             },
-            WorkingMemory = new WorkingMemory
-            {
-                CurrentGoal = string.Empty,
-                ActiveConstraints = new List<string>(),
-                AvailableTools = new List<string>(),
-                IntermediateResults = new Dictionary<string, object>(),
-                ContextState = initialState ?? new Dictionary<string, object>()
-            },
-            Metadata = new FrameMetadata
-            {
-                CreatedAt = DateTimeOffset.UtcNow,
-                CreatedBy = "system",
-                Version = "1.0.0",
-                FrameType = "cognitive_frame",
-                Tags = new List<string>()
-            }
-        };
-    }
 
-    public CognitiveFrame WithUpdatedContext(Func<ExecutionContext, ExecutionContext> updateFunc)
-    {
-        return this with { Context = updateFunc(Context) };
-    }
-
-    public CognitiveFrame WithUpdatedMemory(Func<WorkingMemory, WorkingMemory> updateFunc)
-    {
-        return this with { WorkingMemory = updateFunc(WorkingMemory) };
-    }
-
-    public CognitiveFrame ConsumeTokens(int tokensUsed)
-    {
-        var newBudget = Math.Max(0, Context.TokenBudgetRemaining - tokensUsed);
-        return WithUpdatedContext(c => c with
-        {
-            TokenBudgetRemaining = newBudget,
-            TotalTokensUsed = c.TotalTokensUsed + tokensUsed
-        });
-    }
-
-    public bool IsValid(out List<string> validationErrors)
-    {
-        validationErrors = new List<string>();
-        if (string.IsNullOrWhiteSpace(FrameId)) validationErrors.Add("FrameId is required");
-        return validationErrors.Count == 0;
-    }
-
-    public string ToJson()
-    {
-        return JsonSerializer.Serialize(this, new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
-        });
-    }
-
-    /// <summary>
-    /// Factory method to create a CognitiveFrame from a seed intent
-    /// </summary>
-    /// <param name="intent">The initial goal or intention for this frame</param>
-    /// <param name="cycleId">The unique cycle identifier</param>
-    /// <returns>A new CognitiveFrame initialized with seed values</returns>
-    public static CognitiveFrame FromSeed(string intent, string cycleId)
-    {
-        return new CognitiveFrame
-        {
-            // FIX #1: Added required FrameId property
-            FrameId = Guid.NewGuid().ToString(),
-            CycleId = cycleId,
-            Identity = new AgentIdentity
-            {
-                AgentName = "System",
-                AgentRole = "Factory",
-                AgentDomain = "Core",
-                CoreDirective = "Bootstrap",
-                IdentityStatement = "I AM The System"
-            },
-            Context = new ExecutionContext
-            {
-                CurrentPhase = "PLANNING",
-                IterationNumber = 1,
-                StartedAt = DateTimeOffset.UtcNow,
-                TokenBudgetRemaining = 50000,
-                ExecutionMode = "STANDARD",
-                MaxIterations = 3
-            },
             WorkingMemory = new WorkingMemory
             {
                 CurrentGoal = intent,
@@ -150,16 +112,14 @@ public sealed record CognitiveFrame
                 IntermediateResults = new Dictionary<string, object>(),
                 ContextState = new Dictionary<string, object>()
             },
+
             Metadata = new FrameMetadata
             {
                 CreatedAt = DateTimeOffset.UtcNow,
-                CreatedBy = "SYSTEM",
-                Version = "1.0",
-                FrameType = "SEED",
-                Tags = new List<string>()
+                CreatedBy = "System",
+                Version = "1.1.0",
+                FrameType = "Seed",
+                Tags = new List<string> { "seed", "initialization", "pmcro-v1" }
             }
-            // FIX #2: Removed invalid SeedIntent property assignment
-            // The intent is now stored in WorkingMemory.CurrentGoal
         };
-    }
 }

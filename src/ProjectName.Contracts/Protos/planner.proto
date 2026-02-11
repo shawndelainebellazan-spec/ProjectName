@@ -4,20 +4,35 @@ option csharp_namespace = "ProjectName.Contracts";
 
 package plan;
 
+// I AM the Planner Agent Pathway.
+// I transform messy human intent (Goals) into structured execution blueprints.
 service PlannerAgent {
-  // Add this line
+  // I accept a high-level mission and return a Strategic Plan.
   rpc GeneratePlan (PlanRequest) returns (PlanResponse);
 }
 
-// Add these messages
+// I AM the Planning Request.
+// I carry the "Seed" and the "Fences" (Constraints).
 message PlanRequest {
+  // The high-level objective provided by the Source.
   string goal = 1;
+  
+  // Rules that I MUST follow during the synthesis (e.g., "Use Generic Repository").
   repeated string constraints = 2;
+  
+  // Historical data from previous failed attempts, used for self-correction.
   repeated string previous_failures = 3;
 }
 
+// I AM the Planning Response.
+// I carry the "Blueprint" and my subjective confidence.
 message PlanResponse {
+  // The structured JSON representation of the StrategicPlan record.
   string plan_json = 1;
+  
+  // My subjective confidence (0.0 to 1.0) that this plan will succeed.
   double feasibility_score = 2;
+  
+  // The logical justification for my architectural choices.
   string rationale = 3;
 }

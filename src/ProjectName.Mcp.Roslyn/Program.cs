@@ -1,29 +1,32 @@
 using ModelContextProtocol.AspNetCore;
-using Microsoft.AspNetCore.Builder;
-using ProjectName.ServiceDefaults;
 using ProjectName.Mcp.Roslyn.Tools;
+using ProjectName.Mcp.Roslyn.Resources;
+using ProjectName.Mcp.Roslyn.Prompts;
+using ProjectName.Mcp.Roslyn.Configuration;
+using ProjectName.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. I AM the Roslyn MCP Service. I provide code analysis and compilation capabilities.
+// 1. Service Discovery & Telemetry
 builder.AddServiceDefaults();
 
-// 2. Register MCP Server and discovery
+// 2. Configuration & Roslyn Workspace setup
+builder.Services.AddSingleton<RoslynConfig>();
+
+// 3. Register the 3 Pillars
 builder.Services.AddMcpServer()
     .WithHttpTransport()
-    .WithToolsFromAssembly(typeof(RoslynTools).Assembly);
-
-// 3. Register the RoslynTools for DI
-builder.Services.AddSingleton<RoslynTools>();
+    .WithTools<RoslynTools>()
+    .WithResources<RoslynResources>()
+    .WithPrompts<RoslynPrompts>();
 
 var app = builder.Build();
 
-// 4. Map the protocol endpoint
-// The agents will connect to: http://mcp-roslyn/mcp/sse
+// 4. Map MCP Route
 app.MapMcp("/mcp");
 
 app.MapDefaultEndpoints();
 
-app.Logger.LogInformation("I AM ready. Roslyn MCP Server started.");
+app.Logger.LogInformation("I AM THE ROSLYN MCP. THE SYNTAX ARCHITECT IS WATCHING.");
 
 await app.RunAsync();

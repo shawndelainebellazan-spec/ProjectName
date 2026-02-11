@@ -1,32 +1,37 @@
 using ModelContextProtocol.AspNetCore;
-using Microsoft.AspNetCore.Builder;
-using ProjectName.ServiceDefaults;
+using ProjectName.Mcp.WebSearch.Configuration;
 using ProjectName.Mcp.WebSearch.Tools;
+using ProjectName.Mcp.WebSearch.Resources;
+using ProjectName.Mcp.WebSearch.Prompts;
+using ProjectName.ServiceDefaults;
 
+/// <summary>
+/// I AM the Entry Point for the WebSearch MCP Server.
+/// I provide the eyes and research instincts for the Sovereign Agent system.
+/// </summary>
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. I AM the WebSearch MCP Service. I provide reality grounding capabilities.
+// 1. Centralized Nervous System
 builder.AddServiceDefaults();
 
-// 2. Register MCP Server and discovery
+// 2. Configuration & HTTP Client
+builder.Services.AddSingleton<WebSearchConfig>();
+builder.Services.AddHttpClient();
+
+// 3. Register the 3-Pillar MCP Server
 builder.Services.AddMcpServer()
     .WithHttpTransport()
-    .WithToolsFromAssembly(typeof(WebSearchTools).Assembly);
-
-// 3. Register the WebSearchTools for DI
-builder.Services.AddSingleton<WebSearchTools>();
-
-// 4. Add HttpClient for search API calls
-builder.Services.AddHttpClient<WebSearchTools>();
+    .WithTools<WebSearchTools>()
+    .WithResources<WebSearchResources>()
+    .WithPrompts<WebSearchPrompts>();
 
 var app = builder.Build();
 
-// 5. Map the protocol endpoint
-// The agents will connect to: http://mcp-websearch/mcp/sse
+// 4. Map the endpoint
 app.MapMcp("/mcp");
 
 app.MapDefaultEndpoints();
 
-app.Logger.LogInformation("I AM ready. WebSearch MCP Server started.");
+app.Logger.LogInformation("I AM THE WEBSEARCH MCP. VISION AND RESEARCH PILLARS ARE ACTIVE.");
 
 await app.RunAsync();

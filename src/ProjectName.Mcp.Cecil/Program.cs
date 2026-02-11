@@ -1,29 +1,32 @@
 using ModelContextProtocol.AspNetCore;
-using Microsoft.AspNetCore.Builder;
-using ProjectName.ServiceDefaults;
 using ProjectName.Mcp.Cecil.Tools;
+using ProjectName.Mcp.Cecil.Resources;
+using ProjectName.Mcp.Cecil.Prompts;
+using ProjectName.Mcp.Cecil.Configuration;
+using ProjectName.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. I AM the Cecil MCP Service. I provide IL manipulation and assembly editing capabilities.
+// 1. Service Discovery & Telemetry
 builder.AddServiceDefaults();
 
-// 2. Register MCP Server and discovery
+// 2. Configuration for Sandbox Security
+builder.Services.AddSingleton<CecilConfig>();
+
+// 3. Register the 3 Pillars of Cecil
 builder.Services.AddMcpServer()
     .WithHttpTransport()
-    .WithToolsFromAssembly(typeof(CecilTools).Assembly);
-
-// 3. Register the CecilTools for DI
-builder.Services.AddSingleton<CecilTools>();
+    .WithTools<CecilTools>()
+    .WithResources<CecilResources>()
+    .WithPrompts<CecilPrompts>();
 
 var app = builder.Build();
 
-// 4. Map the protocol endpoint
-// The agents will connect to: http://mcp-cecil/mcp/sse
+// 4. Map MCP Route
 app.MapMcp("/mcp");
 
 app.MapDefaultEndpoints();
 
-app.Logger.LogInformation("I AM ready. Cecil MCP Server started.");
+app.Logger.LogInformation("I AM THE CECIL MCP. THE BYTECODE OBSERVER IS ACTIVE.");
 
 await app.RunAsync();

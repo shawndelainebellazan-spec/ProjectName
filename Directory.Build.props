@@ -5,10 +5,13 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<LangVersion>latest</LangVersion>
+
+		<!-- Documentation Generation (Critical for DocFX & Agent Self-Reflection) -->
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<NoWarn>$(NoWarn);1591</NoWarn>
+		<!-- Suppress "missing comment" warnings so build doesn't fail -->
 
-		<!-- Activate Central Package Management -->
+		<!-- Activate Central Package Management (The Nervous System) -->
 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
 	</PropertyGroup>
 </Project>

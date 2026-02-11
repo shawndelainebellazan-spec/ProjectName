@@ -4,6 +4,8 @@
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" />
 		<PackageReference Include="Microsoft.Agents.AI" />
+
+		<PackageReference Include="ModelContextProtocol" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -13,8 +15,8 @@
 		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
 	</ItemGroup>
 
-	<!-- Link to shared proto file with Server-side generation -->
 	<ItemGroup>
+		<!-- Link to shared proto file with Server-side generation -->
 		<Protobuf Include="..\ProjectName.Contracts\Protos\planner.proto" Link="Protos\planner.proto" GrpcServices="Server" />
 	</ItemGroup>
 

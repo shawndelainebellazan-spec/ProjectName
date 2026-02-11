@@ -1,0 +1,16 @@
+- name: The Philosophy
+  items:
+    - name: Sovereignty & Identity
+      href: concepts/sovereignty.md
+    - name: The PMCR-O Loop
+      href: concepts/pmcro-loop.md
+- name: The Staff (Agent Roster)
+  href: agents/roster.md
+- name: Architectural Decisions (ADR)
+  items:
+    - name: 0001 - Record Architecture Decisions
+      href: adr/0001-record-architecture-decisions.md
+    - name: 0002 - MAF + MCP Hybrid Bridge
+      href: adr/0002-maf-mcp-integration.md
+    - name: 0003 - The Cognitive Trail (Postgres JSONB)
+      href: adr/0003-cognitive-trail-persistence.md

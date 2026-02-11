@@ -1,17 +1,43 @@
 syntax = "proto3";
+
 option csharp_namespace = "ProjectName.Contracts";
+
 package reflector;
 
+// I AM the Reflector Agent Pathway.
+// I am the metabolic center of the PMCR-O loop, distilling raw failure and success into Wisdom.
 service ReflectorAgent {
+  // I analyze a completed cycle and return a structured Reflection Report.
   rpc Reflect (ReflectorRequest) returns (ReflectorResponse);
 }
 
+// I AM the Reflection Request.
+// I carry the "Full Context" of a single Strange Loop iteration.
 message ReflectorRequest {
+  // The original JSON blueprint from the Planner.
   string plan = 1;
+
+  // The raw artifacts or status logs from the Maker.
   string result = 2;
+
+  // The JSON audit report from the Checker.
   string validation = 3;
+
+  // The correlation ID for the mission's cognitive history.
+  string trail_id = 4;
 }
 
+// I AM the Reflection Response.
+// I carry the "Wisdom" and the "Path Forward."
 message ReflectorResponse {
-  string insights = 1;
+  // The structured JSON representation of the ReflectionReport record.
+  // This contains the root cause analysis and the newly synthesized constraints.
+  string insights_json = 1;
+
+  // I provide a direct recommendation for the Orchestrator's next move.
+  // Valid values: "ACCEPT" (Finish), "ITERATE" (Fix same plan), "PIVOT" (New plan needed).
+  string recommended_action = 2;
+
+  // A brief summary of the wisdom extracted for the human-readable Cognitive Trail.
+  string summary = 3;
 }

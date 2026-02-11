@@ -1,21 +1,29 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Agents.AI"/>
+		<PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
+		<PackageReference Include="Microsoft.Agents.AI" />
+		<PackageReference Include="Microsoft.Agents.AI.Hosting.OpenAI" />
+		<PackageReference Include="Microsoft.Agents.AI.Workflows" />
 		<PackageReference Include="Microsoft.Extensions.AI" />
+		<PackageReference Include="ModelContextProtocol" />
 		<PackageReference Include="OllamaSharp" />
 		<PackageReference Include="Grpc.AspNetCore" />
-		<PackageReference Include="Swashbuckle.AspNetCore"  />
+		<PackageReference Include="Swashbuckle.AspNetCore" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" />
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
+		<ProjectReference Include="..\ProjectName.Domain\ProjectName.Domain.csproj" />
+		<ProjectReference Include="..\ProjectName.Infrastructure\ProjectName.Infrastructure.csproj" />
 		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
 	</ItemGroup>
 
-	<!-- Link to ALL proto files with Client-side generation for gRPC calls -->
 	<ItemGroup>
+		<!-- Link to ALL proto files with Client-side generation for gRPC calls -->
 		<Protobuf Include="..\ProjectName.Contracts\Protos\planner.proto" Link="Protos\planner.proto" GrpcServices="Client" />
 		<Protobuf Include="..\ProjectName.Contracts\Protos\maker.proto" Link="Protos\maker.proto" GrpcServices="Client" />
 		<Protobuf Include="..\ProjectName.Contracts\Protos\checker.proto" Link="Protos\checker.proto" GrpcServices="Client" />

@@ -1,370 +1,188 @@
-﻿// ==============================================================================
-// CYCLE_ID: PMCRO-BUILD-FIX-20260207
-// PURPOSE: Orchestration Controller - Implements the PMCR "Strange Loop"
-// COPYRIGHT: Tooensure LLC - Proprietary and Confidential
-// ==============================================================================
+﻿// Copyright (c) Tooensure LLC. All rights reserved.
+// VERSION: 1.3.0
+// MISSION: Interfacing Human Intent with Sovereign Execution
+// STATUS: HIGH_FIDELITY_CONTROLLER_MANIFESTATION
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using ProjectName.Contracts;
-using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Agents.AI.Workflows;
+using Microsoft.Agents.AI.Workflows.Checkpointing;
+using ProjectName.Infrastructure.Data;
+using ProjectName.Domain.Entities;
+using ProjectName.Domain.ValueObjects;
+using ProjectName.OrchestratorApi.Workflows;
+using Swashbuckle.AspNetCore.Annotations;
 
-namespace ProjectName.OrchestratorApi.Controllers
+namespace ProjectName.OrchestratorApi.Controllers;
+
+/// <summary>
+/// <strong>I AM the Orchestration Controller.</strong> 
+/// <br/>
+/// I am the physical gateway through which Human Intent enters the Sovereign Agent ecosystem. 
+/// I ignite missions, report on the evolution of thoughts, and facilitate the 
+/// <strong>Human-in-the-Loop</strong> gates.
+/// </summary>
+/// <remarks>
+/// <strong>MY ARCHITECTURAL DUTIES:</strong>
+/// 1. <strong>IGNITION:</strong> I transform raw text into a persistent <see cref="CognitiveTrail"/>.
+/// 2. <strong>REGISTRATION:</strong> I anchor live MAF <see cref="Run"/> handles to the registry.
+/// 3. <strong>SOVEREIGNTY:</strong> I provide the mechanism for the Source to approve or reject plans.
+/// </remarks>
+[ApiController]
+[Route("api/[controller]")]
+public class OrchestrationController : ControllerBase
 {
+    private readonly CognitiveTrailDbContext _db;
+    private readonly WorkflowRegistry _registry;
+    private readonly IServiceProvider _serviceProvider;
+    private readonly ILogger<OrchestrationController> _logger;
+
     /// <summary>
-    /// I AM the Orchestration Controller. I conduct the PMCR-O symphony.
+    /// I initialize the gateway with the necessary infrastructure handles.
     /// </summary>
-    [ApiController]
-    [Route("api/[controller]")]
-    public class OrchestrationController : ControllerBase
+    /// <param name="db">The persistent memory substrate (PostgreSQL).</param>
+    /// <param name="registry">The short-term memory of active execution handles.</param>
+    /// <param name="serviceProvider">The service resolver for staff project dependencies.</param>
+    /// <param name="logger">The telemetry and audit provider.</param>
+    public OrchestrationController(
+        CognitiveTrailDbContext db,
+        WorkflowRegistry registry,
+        IServiceProvider serviceProvider,
+        ILogger<OrchestrationController> logger)
     {
-        private readonly PlannerAgent.PlannerAgentClient _planner;
-        private readonly MakerAgent.MakerAgentClient _maker;
-        private readonly CheckerAgent.CheckerAgentClient _checker;
-        private readonly ReflectorAgent.ReflectorAgentClient _reflector;
-        private readonly ILogger<OrchestrationController> _logger;
+        _db = db;
+        _registry = registry;
+        _serviceProvider = serviceProvider;
+        _logger = logger;
+    }
 
-        private const int MaxIterations = 3;
+    /// <summary>
+    /// <strong>Mission Ignition.</strong>
+    /// <br/>
+    /// I accept a high-level goal and launch the PMCR-O symphony in the background.
+    /// </summary>
+    /// <param name="goal">The high-level intent provided by the Source.</param>
+    /// <returns>A confirmation of ignition and the unique Trail ID.</returns>
+    [HttpPost("missions")]
+    [SwaggerOperation(
+        Summary = "Ignite Sovereign Mission",
+        Description = "Creates a new Cognitive Trail and starts the background orchestration loop."
+    )]
+    public async Task<IActionResult> StartMission([FromBody] string goal)
+    {
+        var trailId = Guid.NewGuid();
+        _logger.LogInformation("I AM igniting mission: {TrailId}. Goal: {Goal}", trailId, goal);
 
-        public OrchestrationController(
-            PlannerAgent.PlannerAgentClient planner,
-            MakerAgent.MakerAgentClient maker,
-            CheckerAgent.CheckerAgentClient checker,
-            ReflectorAgent.ReflectorAgentClient reflector,
-            ILogger<OrchestrationController> logger)
+        try
         {
-            _planner = planner;
-            _maker = maker;
-            _checker = checker;
-            _reflector = reflector;
-            _logger = logger;
-        }
-
-        /// <summary>
-        /// Executes a complete PMCR-O cycle with the "Strange Loop" mechanism.
-        /// </summary>
-        /// <param name="request">The execution request containing the goal</param>
-        /// <returns>The complete cycle result including all iterations</returns>
-        [HttpPost("execute")]
-        public async Task<IActionResult> ExecuteCycle([FromBody] ExecutionRequest request)
-        {
-            try
+            // 1. PHYSICAL LEDGER ENTRY
+            // I ground the mission in the persistent memory before execution begins.
+            var trail = new CognitiveTrail
             {
-                _logger.LogInformation("🎭 I AM the Orchestrator. Beginning PMCR-O Cycle for goal: {Goal}",
-                    request.Goal);
-
-                var cycleId = $"CYCLE-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}";
-                var iterations = new List<IterationResult>();
-                var currentConstraints = new List<string>(request.InitialConstraints ?? new List<string>());
-
-                for (int iteration = 1; iteration <= MaxIterations; iteration++)
-                {
-                    _logger.LogInformation("🔄 Starting Iteration {Iteration}/{Max}", iteration, MaxIterations);
-
-                    var iterationResult = await ExecuteIteration(
-                        cycleId,
-                        iteration,
-                        request.Goal,
-                        currentConstraints);
-
-                    iterations.Add(iterationResult);
-
-                    // Check if we should continue or stop
-                    var decision = DetermineNextAction(iterationResult);
-
-                    _logger.LogInformation("📊 Iteration {Iteration} Status: {Status}, Decision: {Decision}",
-                        iteration, iterationResult.ValidationStatus, decision);
-
-                    if (decision == "ACCEPT" || decision == "COMPLETE")
-                    {
-                        _logger.LogInformation("✅ Cycle completed successfully after {Iteration} iteration(s)",
-                            iteration);
-
-                        return Ok(new CycleResult
-                        {
-                            CycleId = cycleId,
-                            Status = "COMPLETED",
-                            FinalDecision = decision,
-                            TotalIterations = iteration,
-                            Iterations = iterations,
-                            FinalArtifact = iterationResult.Artifact,
-                            CompletedAt = DateTimeOffset.UtcNow
-                        });
-                    }
-
-                    if (decision == "PIVOT")
-                    {
-                        _logger.LogWarning("🔀 Pivot recommended. This would require user intervention.");
-
-                        return Ok(new CycleResult
-                        {
-                            CycleId = cycleId,
-                            Status = "REQUIRES_PIVOT",
-                            FinalDecision = decision,
-                            TotalIterations = iteration,
-                            Iterations = iterations,
-                            Message = "System recommends changing approach. User intervention needed.",
-                            CompletedAt = DateTimeOffset.UtcNow
-                        });
-                    }
-
-                    // ITERATE - Extract enhanced constraints from reflection
-                    if (iterationResult.Insights != null)
-                    {
-                        var enhancedConstraints = ExtractConstraintsFromInsights(iterationResult.Insights);
-                        currentConstraints.AddRange(enhancedConstraints);
-
-                        _logger.LogInformation("📝 Added {Count} enhanced constraints for next iteration",
-                            enhancedConstraints.Count);
-                    }
-
-                    // Continue to next iteration
-                }
-
-                // Max iterations reached
-                _logger.LogWarning("⚠️ Maximum iterations ({Max}) reached without completion", MaxIterations);
-
-                return Ok(new CycleResult
-                {
-                    CycleId = cycleId,
-                    Status = "MAX_ITERATIONS_REACHED",
-                    FinalDecision = "INCOMPLETE",
-                    TotalIterations = MaxIterations,
-                    Iterations = iterations,
-                    Message = $"Cycle did not complete within {MaxIterations} iterations",
-                    CompletedAt = DateTimeOffset.UtcNow
-                });
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "❌ Orchestration cycle failed with exception");
-                return StatusCode(500, new { error = ex.Message });
-            }
-        }
-
-        /// <summary>
-        /// Executes a single iteration of the PMCR loop.
-        /// </summary>
-        private async Task<IterationResult> ExecuteIteration(
-            string cycleId,
-            int iterationNumber,
-            string goal,
-            List<string> constraints)
-        {
-            var iteration = new IterationResult
-            {
-                IterationNumber = iterationNumber,
-                StartedAt = DateTimeOffset.UtcNow
+                Id = trailId,
+                InitialIntent = goal,
+                Status = "IN_PROGRESS",
+                StartedAt = DateTime.UtcNow
             };
+            _db.Trails.Add(trail);
+            await _db.SaveChangesAsync();
 
-            try
+            // 2. CONSCIOUSNESS LAUNCH
+            // I fire-and-forget the workflow into the MAF engine.
+            // I use Task.Run to ensure the HTTP request returns an immediate ACK.
+            _ = Task.Run(async () =>
             {
-                // PHASE 1: PLAN
-                _logger.LogInformation("  📋 Phase 1: PLANNING");
-                var planResponse = await _planner.GeneratePlanAsync(new PlanRequest
+                try
                 {
-                    Goal = goal,
-                    Constraints = { constraints },
-                    PreviousFailures = { } // Could add previous failure summaries here
-                });
+                    // I generate the initial quantum of state.
+                    var initialFrame = CognitiveFrame.FromSeed(goal, trailId.ToString());
 
-                iteration.Plan = planResponse.PlanJson;
-                iteration.PlanFeasibility = planResponse.FeasibilityScore;
-                _logger.LogInformation("  ✓ Plan generated (feasibility: {Score:F2})", planResponse.FeasibilityScore);
+                    // I manifest the PMCR-O Symphony workflow.
+                    var workflow = PmcroWorkflow.Create(_serviceProvider, trailId);
 
-                // PHASE 2: MAKE
-                _logger.LogInformation("  🔨 Phase 2: MAKING");
-                var makeResponse = await _maker.ExecuteTaskAsync(new MakerRequest
-                {
-                    PlanJson = planResponse.PlanJson
-                });
+                    // I execute the workflow in-process.
+                    var run = await InProcessExecution.RunAsync(
+                        workflow,
+                        initialFrame,
+                        runId: trailId.ToString());
 
-                iteration.Artifact = makeResponse.ArtifactData;
-                _logger.LogInformation("  ✓ Artifact created");
-
-                // PHASE 3: CHECK
-                _logger.LogInformation("  ✅ Phase 3: CHECKING");
-                var checkResponse = await _checker.ValidateArtifactAsync(new CheckerRequest
-                {
-                    Artifact = makeResponse.ArtifactData
-                });
-
-                iteration.ValidationReport = checkResponse.Report;
-                iteration.ValidationStatus = DetermineValidationStatus(checkResponse.Report);
-                _logger.LogInformation("  ✓ Validation complete: {Status}", iteration.ValidationStatus);
-
-                // PHASE 4: REFLECT (always reflect for learning)
-                _logger.LogInformation("  🔍 Phase 4: REFLECTING");
-                var reflectResponse = await _reflector.ReflectAsync(new ReflectorRequest
-                {
-                    Plan = planResponse.PlanJson,
-                    Result = makeResponse.ArtifactData,
-                    Validation = checkResponse.Report
-                });
-
-                iteration.Insights = reflectResponse.Insights;
-                iteration.Recommendation = ExtractRecommendation(reflectResponse.Insights);
-                _logger.LogInformation("  ✓ Reflection complete: {Recommendation}", iteration.Recommendation);
-
-                iteration.CompletedAt = DateTimeOffset.UtcNow;
-                iteration.Success = true;
-
-                return iteration;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "  ❌ Iteration {Iteration} failed", iterationNumber);
-                iteration.CompletedAt = DateTimeOffset.UtcNow;
-                iteration.Success = false;
-                iteration.Error = ex.Message;
-                return iteration;
-            }
-        }
-
-        /// <summary>
-        /// Determines the validation status from the checker's report.
-        /// </summary>
-        private string DetermineValidationStatus(string report)
-        {
-            try
-            {
-                var jsonDoc = JsonDocument.Parse(report);
-
-                if (jsonDoc.RootElement.TryGetProperty("validation_result", out var validationResult))
-                {
-                    if (validationResult.TryGetProperty("status", out var status))
-                    {
-                        return status.GetString()?.ToUpperInvariant() ?? "UNKNOWN";
-                    }
+                    // I register the handle. This is CRITICAL for Human-in-the-Loop resumption.
+                    _registry.Register(trailId, run);
                 }
-
-                // Fallback to text analysis
-                var lowerReport = report.ToLowerInvariant();
-                return lowerReport.Contains("\"status\": \"pass\"") ? "PASS" : "FAIL";
-            }
-            catch
-            {
-                return "UNKNOWN";
-            }
-        }
-
-        /// <summary>
-        /// Extracts the recommendation from the reflector's insights.
-        /// </summary>
-        private string ExtractRecommendation(string insights)
-        {
-            try
-            {
-                var jsonDoc = JsonDocument.Parse(insights);
-
-                if (jsonDoc.RootElement.TryGetProperty("reflection", out var reflection))
+                catch (Exception ex)
                 {
-                    if (reflection.TryGetProperty("recommendation", out var recommendation))
-                    {
-                        if (recommendation.TryGetProperty("action", out var action))
-                        {
-                            return action.GetString()?.ToUpperInvariant() ?? "ITERATE";
-                        }
-                    }
+                    _logger.LogCritical(ex, "The symphony for mission {TrailId} has collapsed.", trailId);
                 }
+            });
 
-                return "ITERATE";
-            }
-            catch
-            {
-                return "ITERATE";
-            }
+            return AcceptedAtAction(nameof(GetTrail), new { id = trailId }, new { TrailId = trailId, Message = "Mission ignited successfully." });
         }
-
-        /// <summary>
-        /// Determines the next action based on the iteration result.
-        /// </summary>
-        private string DetermineNextAction(IterationResult iteration)
+        catch (Exception ex)
         {
-            // If iteration failed, iterate
-            if (!iteration.Success)
-            {
-                return "ITERATE";
-            }
-
-            // If validation passed, accept
-            if (iteration.ValidationStatus == "PASS")
-            {
-                return "ACCEPT";
-            }
-
-            // Otherwise, follow the reflector's recommendation
-            return iteration.Recommendation ?? "ITERATE";
-        }
-
-        /// <summary>
-        /// Extracts enhanced constraints from the reflector's insights.
-        /// </summary>
-        private List<string> ExtractConstraintsFromInsights(string insights)
-        {
-            var constraints = new List<string>();
-
-            try
-            {
-                var jsonDoc = JsonDocument.Parse(insights);
-
-                if (jsonDoc.RootElement.TryGetProperty("reflection", out var reflection))
-                {
-                    if (reflection.TryGetProperty("enhanced_constraints", out var enhancedConstraints))
-                    {
-                        foreach (var constraint in enhancedConstraints.EnumerateArray())
-                        {
-                            var constraintText = constraint.GetString();
-                            if (!string.IsNullOrWhiteSpace(constraintText))
-                            {
-                                constraints.Add(constraintText);
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogWarning(ex, "Could not extract constraints from insights");
-            }
-
-            return constraints;
+            _logger.LogError(ex, "I failed to manifest the ledger for mission {TrailId}.", trailId);
+            return StatusCode(500, "Ledger manifestation failure.");
         }
     }
 
-    // ============================================================================
-    // REQUEST/RESPONSE MODELS
-    // ============================================================================
-
-    public class ExecutionRequest
+    /// <summary>
+    /// <strong>Source Decision Manifestation.</strong>
+    /// <br/>
+    /// I submit an approval or rejection back to a paused mission.
+    /// </summary>
+    /// <param name="id">The Guid of the mission trail.</param>
+    /// <param name="decision">The Human verdict and optional feedback.</param>
+    /// <returns>A confirmation that the loop has resumed.</returns>
+    [HttpPost("missions/{id}/approve")]
+    [SwaggerOperation(
+        Summary = "Submit Sovereign Decision",
+        Description = "Resumes a paused mission by providing the required human validation."
+    )]
+    public async Task<IActionResult> ApproveArtifact(Guid id, [FromBody] ApprovalResponse decision)
     {
-        public required string Goal { get; set; }
-        public List<string>? InitialConstraints { get; set; }
+        // I attempt to retrieve the live run handle from the registry.
+        if (_registry.TryGetRun(id, out var run))
+        {
+            _logger.LogInformation("I AM submitting a Source Decision for mission: {TrailId}. Approved: {IsApproved}", id, decision.IsApproved);
+
+            // I construct the ExternalResponse required to bridge the REST-to-Workflow boundary.
+            // This satisfies the 'HumanApproval' external call defined in the PmcroWorkflow.
+            var portInfo = new RequestPortInfo(
+                new TypeId(typeof(ApprovalRequest)),
+                new TypeId(typeof(ApprovalResponse)),
+                "HumanApproval");
+
+            var responsePayload = new ExternalResponse(portInfo, "manual_approval", new PortableValue(decision));
+
+            // I resume the workflow. The staff will move to the next phase (Make) or return (Plan).
+            await run!.ResumeAsync([responsePayload]);
+
+            return Ok(new { Message = "Decision processed. Strange Loop resuming." });
+        }
+
+        return NotFound($"No active mission with ID {id} found in the registry.");
     }
 
-    public class CycleResult
+    /// <summary>
+    /// <strong>Cognitive Ledger Inspection.</strong>
+    /// <br/>
+    /// I retrieve the full historical record of thoughts for a mission.
+    /// </summary>
+    /// <param name="id">The Guid of the mission trail.</param>
+    /// <returns>The Cognitive Trail entity including all cycle records.</returns>
+    [HttpGet("missions/{id}")]
+    [SwaggerOperation(Summary = "Inspect Cognitive Trail", Description = "Retrieves the full historical ledger of intent, plans, audits, and reflections.")]
+    public async Task<IActionResult> GetTrail(Guid id)
     {
-        public required string CycleId { get; set; }
-        public required string Status { get; set; }
-        public required string FinalDecision { get; set; }
-        public required int TotalIterations { get; set; }
-        public required List<IterationResult> Iterations { get; set; }
-        public string? FinalArtifact { get; set; }
-        public string? Message { get; set; }
-        public DateTimeOffset CompletedAt { get; set; }
-    }
+        var trail = await _db.Trails
+            .AsNoTracking()
+            .FirstOrDefaultAsync(t => t.Id == id);
 
-    public class IterationResult
-    {
-        public int IterationNumber { get; set; }
-        public DateTimeOffset StartedAt { get; set; }
-        public DateTimeOffset CompletedAt { get; set; }
-        public bool Success { get; set; }
-        public string? Error { get; set; }
-        public string? Plan { get; set; }
-        public double PlanFeasibility { get; set; }
-        public string? Artifact { get; set; }
-        public string? ValidationReport { get; set; }
-        public string? ValidationStatus { get; set; }
-        public string? Insights { get; set; }
-        public string? Recommendation { get; set; }
+        if (trail == null) return NotFound();
+
+        return Ok(trail);
     }
 }

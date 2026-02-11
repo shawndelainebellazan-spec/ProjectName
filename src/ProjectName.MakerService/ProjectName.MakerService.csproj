@@ -1,20 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" />
+		<PackageReference Include="Microsoft.Agents.AI" />
+		<!-- These two provide the Client logic and Core types -->
 		<PackageReference Include="ModelContextProtocol" />
-		<PackageReference Include="ModelContextProtocol.AspNetCore" />
 		<PackageReference Include="ModelContextProtocol.Core" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
+		<ProjectReference Include="..\ProjectName.Domain\ProjectName.Domain.csproj" />
 		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
 	</ItemGroup>
 
-	<!-- Link to shared proto file with Server-side generation -->
 	<ItemGroup>
+		<!-- Link to shared proto file with Server-side generation -->
 		<Protobuf Include="..\ProjectName.Contracts\Protos\maker.proto" Link="Protos\maker.proto" GrpcServices="Server" />
 	</ItemGroup>
 

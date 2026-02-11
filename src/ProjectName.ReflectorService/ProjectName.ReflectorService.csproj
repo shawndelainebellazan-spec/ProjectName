@@ -1,25 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" />
-		<PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
-		<PackageReference Include="Microsoft.Extensions.AI" />
 		<PackageReference Include="Microsoft.Agents.AI" />
-		<PackageReference Include="ModelContextProtocol" />
-		<PackageReference Include="ModelContextProtocol.AspNetCore" />
 		<PackageReference Include="OllamaSharp" />
+		<PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\ProjectName.Contracts\ProjectName.Contracts.csproj" />
-		<ProjectReference Include="..\ProjectName.Mcp.FileSystem\ProjectName.Mcp.FileSystem.csproj" />
-		<ProjectReference Include="..\ProjectName.PlannerService\ProjectName.PlannerService.csproj" />
+		<ProjectReference Include="..\ProjectName.Domain\ProjectName.Domain.csproj" />
+		<ProjectReference Include="..\ProjectName.Infrastructure\ProjectName.Infrastructure.csproj" />
 		<ProjectReference Include="..\ProjectName.ServiceDefaults\ProjectName.ServiceDefaults.csproj" />
 	</ItemGroup>
 
-	<!-- Link to shared proto files with Server-side generation -->
 	<ItemGroup>
+		<!-- Link to shared proto file with Server-side generation -->
 		<Protobuf Include="..\ProjectName.Contracts\Protos\reflector.proto" Link="Protos\reflector.proto" GrpcServices="Server" />
 	</ItemGroup>
+
 </Project>

@@ -1,15 +1,42 @@
 syntax = "proto3";
+
 option csharp_namespace = "ProjectName.Contracts";
+
 package check;
 
+// I AM the Checker Agent Pathway.
+// I act as the system's quality gatekeeper, performing high-fidelity audits on code artifacts.
 service CheckerAgent {
+  // I accept an Artifact and its associated Plan, returning a structured Validation Verdict.
   rpc ValidateArtifact (CheckerRequest) returns (CheckerResponse);
 }
 
+// I AM the Checker Request.
+// I carry the "Evidence" required for a technical audit.
 message CheckerRequest {
+  // The raw artifact produced by the Maker (e.g., C# source code).
   string artifact = 1;
+
+  // The original JSON blueprint that the artifact was supposed to satisfy.
+  string original_plan_json = 2;
+
+  // The correlation ID for the mission's cognitive history.
+  string trail_id = 3;
 }
 
+// I AM the Checker Response.
+// I carry the "Verdict" and the "Issue List."
 message CheckerResponse {
-  string report = 1;
+  // A boolean flag indicating if the artifact passed all architectural gates.
+  bool is_passed = 1;
+
+  // The structured JSON representation of the ValidationVerdict record.
+  // This contains the detailed issue list and confidence scores.
+  string report_json = 2;
+
+  // A high-level summary of the audit findings (for the Conductor's immediate context).
+  string summary = 3;
+
+  // My subjective confidence (0.0 to 1.0) in this specific audit verdict.
+  double audit_confidence = 4;
 }

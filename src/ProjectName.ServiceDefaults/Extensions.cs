@@ -64,12 +64,14 @@ namespace ProjectName.ServiceDefaults
                         // -----------------------------------------------------------------
                         .AddSource("Microsoft.Agents.AI")
                         .AddSource("Microsoft.Agents.AI.*")
+                        .AddSource("ModelContextProtocol.*")
                         .AddAspNetCoreInstrumentation(tracing =>
                             // Exclude health check requests from tracing
                             tracing.Filter = context =>
                                 !context.Request.Path.StartsWithSegments(HealthEndpointPath)
                                 && !context.Request.Path.StartsWithSegments(AlivenessEndpointPath)
                         )
+
                         .AddHttpClientInstrumentation();
                 });
 

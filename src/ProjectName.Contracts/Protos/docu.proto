@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProjectName.Contracts";
+
+package docu;
+
+service DocuAgent {
+  // Initiates documentation generation for a specific path
+  rpc DocumentPath (DocuRequest) returns (DocuResponse);
+}
+
+message DocuRequest {
+  string folder_path = 1;
+  bool include_toc = 2;
+}
+
+message DocuResponse {
+  string status_report = 1;
+  repeated string files_created = 2;
+}

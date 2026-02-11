@@ -1,20 +1,29 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+	<PropertyGroup>
+		<!-- I AM the Source of Truth for neural communication. -->
+		<!-- Identity and versions are managed centrally via Directory.Build.props -->
+	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" />
 		<PackageReference Include="Grpc.Tools">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="Google.Protobuf" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- Agent service definitions -->
-		<Protobuf Include="Protos\planner.proto" GrpcServices="Server" />
-		<Protobuf Include="Protos\maker.proto" GrpcServices="Server" />
-		<Protobuf Include="Protos\checker.proto" GrpcServices="Server" />
-		<Protobuf Include="Protos\reflector.proto" GrpcServices="Server" />
+		<!-- 
+			I AM the Neural Pathway Definition. 
+			I set GrpcServices="Both" so that the Orchestrator (Client) and 
+			the Specialized Services (Server) can both inhabit this contract.
+		-->
+		<Protobuf Include="Protos\planner.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\maker.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\checker.proto" GrpcServices="Both" />
+		<Protobuf Include="Protos\reflector.proto" GrpcServices="Both" />
 	</ItemGroup>
 
 </Project>

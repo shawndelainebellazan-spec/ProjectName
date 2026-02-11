@@ -1,15 +1,39 @@
 syntax = "proto3";
+
 option csharp_namespace = "ProjectName.Contracts";
+
 package make;
 
+// I AM the Maker Agent Pathway.
+// I transform Strategic Blueprints into physical code artifacts.
 service MakerAgent {
+  // I accept a Blueprint and return the physical manifestation of that intent.
   rpc ExecuteTask (MakerRequest) returns (MakerResponse);
 }
 
+// I AM the Maker Request.
 message MakerRequest {
+  // The structured JSON blueprint provided by the Planner.
   string plan_json = 1;
+
+  // The correlation ID for the mission's cognitive history.
+  // Generated as 'TrailId' in C#.
+  string trail_id = 2;
+
+  // Specific environment variables or path overrides for the FileSystem MCP.
+  map<string, string> environment_context = 3;
 }
 
+// I AM the Maker Response.
 message MakerResponse {
+  // The raw content of the generated files.
   string artifact_data = 1;
+
+  // My report on the construction process.
+  // Generated as 'StatusReport' in C#.
+  string status_report = 2;
+
+  // A flag indicating if the construction was logically sound.
+  // Generated as 'IsProvisionallyValid' in C#.
+  bool is_provisionally_valid = 3;
 }
